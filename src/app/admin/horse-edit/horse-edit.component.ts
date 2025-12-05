@@ -656,7 +656,14 @@ export class HorseEditComponent implements OnChanges, OnInit, OnDestroy {
       // include accolades from FormArray; trim descriptions and filter empties
       const raw = this.AccoladesArray.value || [];
       const cleanedAccolades = raw.map((a: any) => ({ year: a.year ? Number(a.year) : undefined, description: a.description ? String(a.description).trim() : '' })).filter((a: any) => a.description && a.description.length);
-      this.horse.accolades = cleanedAccolades.length ? cleanedAccolades : undefined;
+      if (cleanedAccolades.length) {
+        this.horse.accolades = cleanedAccolades;
+      } else {
+        // ensure we do not send `accolades: undefined` to Firestore update
+        if ((this.horse as any).hasOwnProperty('accolades')) {
+          delete (this.horse as any).accolades;
+        }
+      }
 
       switch (this.input?.Type) {
         case ActionType.Add: {
