@@ -11,7 +11,6 @@ import { PastChampionsComponent } from './views/past-champions/past-champions.co
 import { BreedingComponent } from './views/breeding/breeding.component';
 import { SalesComponent } from './views/sales/sales.component';
 import { ContactViewComponent } from './contact/contact-view/contact-view.component';
-import { VisitComponent } from './views/visit/visit.component';
 import { LoginComponent } from './auth/login/login.component';
 import { DashboardComponent } from './admin/dashboard/dashboard.component';
 import { AuthGuard } from './guards/auth.guard';
@@ -40,7 +39,6 @@ const routes: Routes = [
 	{ path: 'recent-sales', component: SalesComponent },
 	{ path: 'contact', component: ContactViewComponent },
 	{ path: 'links', component: ContactViewComponent },
-	{ path: 'visit', component: VisitComponent },
 	{ path: 'login', component: LoginComponent },
 	{ path: 'logout', component: LogoutComponent },
 	{ path: 'dashboard', component: DashboardComponent, canActivate: [AuthGuard] },

@@ -8,7 +8,6 @@ import { ShowResultsComponent } from './show-results/show-results.component';
 import { PastChampionsComponent } from './past-champions/past-champions.component';
 import { BreedingComponent } from './breeding/breeding.component';
 import { SalesComponent } from './sales/sales.component';
-import { VisitComponent } from './visit/visit.component';
 
 @NgModule({
   declarations: [
@@ -19,7 +18,6 @@ import { VisitComponent } from './visit/visit.component';
     PastChampionsComponent,
     BreedingComponent,
     SalesComponent,
-    VisitComponent
   ],
   imports: [
     CommonModule,

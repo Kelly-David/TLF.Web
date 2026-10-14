@@ -34,10 +34,11 @@ export class HorsesComponent implements OnInit {
 		} else {
 			// restore previously selected filter (if any)
 			try {
-				const saved = sessionStorage.getItem(this.FILTER_KEY);
+				const saved = this.readSavedFilter();
 				if (saved) this.filter = saved;
 			} catch (err) {
-				// ignore sessionStorage errors
+				// ignore storage errors
+				console.debug('Could not read saved filter', err);
 			}
 		}
 
@@ -53,7 +54,7 @@ export class HorsesComponent implements OnInit {
 
 	public filterHorseList(param: string) {
  		this.filter = param;
- 		try { sessionStorage.setItem(this.FILTER_KEY, param); } catch (err) { }
+ 		try { this.saveFilter(param); } catch (err) { console.debug('Could not save filter', err); }
  	}
 
 	/**
@@ -61,7 +62,62 @@ export class HorsesComponent implements OnInit {
 	 */
 	private resetFilter() {
 		try { sessionStorage.removeItem(this.FILTER_KEY); } catch (err) { }
+		try { localStorage.removeItem(this.FILTER_KEY); } catch (err) { }
 		this.filter = 'breeding';
+
+		// remove any resetFilter flag from history.state so "Back" navigation doesn't keep forcing a reset
+		try {
+			if (window && (window as any).history && (window as any).history.state) {
+				const hs = (window as any).history.state;
+				if (hs && hs.resetFilter) {
+					const newState = Object.assign({}, hs);
+					delete newState.resetFilter;
+					history.replaceState(newState, document.title);
+				}
+			}
+		} catch (err) {
+			// ignore errors modifying history
+		}
+	}
+
+	// Read saved filter: try sessionStorage first, then localStorage
+	private readSavedFilter(): string | null {
+		try {
+			if (typeof sessionStorage !== 'undefined') {
+				const v = sessionStorage.getItem(this.FILTER_KEY);
+				if (v) return v;
+			}
+		} catch (err) {
+			// ignore
+		}
+		try {
+			if (typeof localStorage !== 'undefined') {
+				const v = localStorage.getItem(this.FILTER_KEY);
+				if (v) return v;
+			}
+		} catch (err) {
+			// ignore
+		}
+		return null;
+	}
+
+	// Save filter into sessionStorage when available, otherwise localStorage
+	private saveFilter(val: string) {
+		try {
+			if (typeof sessionStorage !== 'undefined') {
+				sessionStorage.setItem(this.FILTER_KEY, val);
+				return;
+			}
+		} catch (err) {
+			// ignore
+		}
+		try {
+			if (typeof localStorage !== 'undefined') {
+				localStorage.setItem(this.FILTER_KEY, val);
+			}
+		} catch (err) {
+			// ignore
+		}
 	}
 
 }
