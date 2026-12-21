@@ -5,82 +5,62 @@
       </section>
     </ng-template>
     <ng-container *ngIf="horse$ | async as horse; else loading">
-      <section>
-        <div class="row">
-          <div class="col-lg-6">
-            <img [src]="horse.profile" alt="thumbnail" class="img-fluid">
+      <a class="back-link" [routerLink]="['/horses']"><span aria-hidden="true">&larr;</span> Our horses</a>
+      <section class="horse-introduction">
+        <div class="hp-top">
+          <div class="hp-photos">
+            <img [src]="horse.profile" [alt]="horse.name" class="horse-portrait">
+            <div class="horse-gallery" *ngIf="contentReady && contentImages.length > 0">
+              <app-grid [imagesContent]="contentImages" [thumbnailStrip]="true"></app-grid>
+            </div>
           </div>
-          <div class="col-lg-6">
-            <!-- <small>{{horse.id}}</small> -->
-            <h3 class="horse-name">{{horse.name | uppercase}}</h3>
-            <div class="horse-parentage">
-              {{horse.sire | uppercase}} &times; {{horse.dam | uppercase}}
-            </div>
-            <div>
-              {{horse.year}} American Miniature {{horse.gender | titlecase}}</div>
-            <div class="line-nospacing"></div>
-            <div><strong>Height:</strong> {{horse.height}} inches</div>
-            <div><strong>Colour:</strong> {{horse.color}}</div>
-            <div><strong>Registration:</strong>
-              <span *ngFor="let reg of horse.registration"> {{reg}}</span>
-            </div>
-            <div class="line-nospacing"></div>
-            <div class="text-block" *ngFor="let text of horse.info">
-              {{text}}
-            </div>
-            <div class="line-nospacing"></div>
-            <div class="breeder"><strong>Bred by</strong>{{horse.breeder}}</div>
-            <div class="owner"><strong>Owned by</strong>{{horse.owner}}</div>
+          <div class="horse-summary">
+            <h1>{{horse.name}}</h1>
+            <p class="horse-subtitle">{{horse.year}} &middot; American Miniature &middot; {{horse.gender | titlecase}}</p>
+            <ng-container *ngIf="{ links: parentRoutes$ | async } as parents"><dl class="hp-parents" *ngIf="horse.sire || horse.dam">
+              <div *ngIf="horse.sire"><dt>Sire</dt><dd>
+                <a *ngIf="parents.links?.sire as slug; else sireText" [routerLink]="['/horse', slug]">{{horse.sire}}</a>
+                <ng-template #sireText><span>{{horse.sire}}</span></ng-template>
+              </dd></div>
+              <div *ngIf="horse.dam"><dt>Dam</dt><dd>
+                <a *ngIf="parents.links?.dam as slug; else damText" [routerLink]="['/horse', slug]">{{horse.dam}}</a>
+                <ng-template #damText><span>{{horse.dam}}</span></ng-template>
+              </dd></div>
+            </dl></ng-container>
+            <dl class="horse-facts" *ngIf="horse.height || horse.color || horse.registration?.length">
+              <div *ngIf="horse.height"><dt>Height</dt><dd>{{horse.height}} in</dd></div>
+              <div *ngIf="horse.color"><dt>Colour</dt><dd>{{horse.color}}</dd></div>
+              <div class="hp-reg" *ngIf="horse.registration?.length"><dt>Registration</dt><dd><span class="hp-chip" *ngFor="let reg of horse.registration">{{reg}}</span></dd></div>
+            </dl>
+            <section class="horse-for-sale" *ngIf="horse.available && !horse.sold" aria-labelledby="for-sale-heading">
+              <span class="for-sale-badge" id="for-sale-heading">For sale</span>
+              <p class="for-sale-price"><span class="for-sale-label">Price guide</span><span class="price-text">{{priceGuide(horse)}}</span></p>
+              <a class="for-sale-link" [routerLink]="['/sales']">See all horses for sale</a>
+            </section>
+            <dl class="horse-credits" *ngIf="horse.breeder || horse.owner">
+              <div *ngIf="horse.breeder"><dt>Bred by</dt><dd>{{horse.breeder}}</dd></div>
+              <div *ngIf="horse.owner"><dt>Owned by</dt><dd>{{horse.owner}}</dd></div>
+            </dl>
           </div>
         </div>
       </section>
-      <section *ngIf="contentReady">
-        <h6>Gallery</h6>
-        <div class="line-nospacing"></div>
-        <app-grid *ngIf="contentImages.length > 0; else noImages" [imagesContent]="contentImages" [colWidth]="3"></app-grid>
-        <ng-template #noImages></ng-template>
+      <section class="detail-section" *ngIf="horse.sire || horse.dam || horse.pedigree?.sire || horse.pedigree?.dam || horse.sireProfile || horse.damProfile">
+        <header class="detail-heading">
+          <span class="section-icon" aria-hidden="true"><i class="fas fa-horse"></i></span>
+          <div><h2>Parents</h2><p>Sire, dam and their parentage</p></div>
+        </header>
+        <app-horse-parents [horse]="horse"></app-horse-parents>
       </section>
-      <section>
-        <h6>Accolades</h6>
-        <div class="line-nospacing"></div>
-
-        <div *ngIf="(sortedAccolades || []).length > 0 || (progenyAccolades || []).length > 0; else noAccolades">
-          <!-- horse accolades (display horse name same way as progeny name) -->
-          <div *ngIf="(sortedAccolades || []).length > 0" class="mt-2">
-        <div class="horse-name">{{horse.name | uppercase}}</div>
-        <ul class="list-unstyled mb-0">
-          <li *ngFor="let a of (sortedAccolades || [])">{{a.description}} | {{a.year}}</li>
-        </ul>
-          </div>
-
-          <!-- progeny accolades -->
-          <div *ngIf="(progenyAccolades || []).length > 0" class="mt-3">
-        <div *ngFor="let p of (progenyAccolades || [])" class="mt-2">
-          <div class="accolade-horse">
-          <app-horse-link [horse]="p" [imageCard]="false"></app-horse-link>
-          <ul class="list-unstyled mb-0">
-            <li *ngFor="let a of (p.accolades || [])">{{a.description}} | {{a.year}}</li>
-          </ul>
-          </div>
-
-        </div>
-          </div>
-        </div>
-
-        <ng-template #noAccolades>
-          <p>No accolades to display.</p>
-        </ng-template>
-      </section>
-      <section>
-        <h6>Pedigree</h6>
-        <div class="line-nospacing"></div>
-        <div class="table-responsive" *ngIf="horse.pedigree; else noPedigree">
+      <section class="detail-section">
+        <header class="detail-heading">
+          <span class="section-icon" aria-hidden="true"><i class="fas fa-sitemap"></i></span>
+          <div><h2>Pedigree</h2><p>Three generations of breeding</p></div>
+        </header>
+        <div class="table-responsive pedigree-chart" *ngIf="horse.pedigree; else noPedigree" tabindex="0" role="region" aria-label="Pedigree chart, scroll horizontally on smaller screens">
           <table class="table table-borderless table-sm text-center">
+            <thead><tr><th scope="col">Parents</th><th scope="col">Grandparents</th><th scope="col">Great-grandparents</th></tr></thead>
             <tbody>
               <tr>
-                <td rowspan="8">
-                  <div>{{horse.name | uppercase}}</div>
-                </td>
                 <td rowspan="4">
                   <div>{{horse.pedigree.sire | uppercase}}</div>
                 </td>
@@ -146,21 +126,34 @@
         </div>
         <ng-template #noPedigree>No pedigree to display.</ng-template>
       </section>
-      <section>
-        <h6>Progeny</h6>
-        <div class="line-nospacing"></div>
-        <div *ngIf="horse.progeny?.length > 0; else noProgeny" class="row">
-          <div class="col-lg-3 p-2" *ngFor="let item of horse.progeny" >
-            <app-horse-link [horseId]="item"></app-horse-link>
+      <section class="detail-section">
+        <header class="detail-heading">
+          <span class="section-icon" aria-hidden="true"><i class="fas fa-horse"></i></span>
+          <div><h2>Progeny</h2><p>Meet the next generation</p></div>
+        </header>
+        <p *ngIf="progenyLoading" role="status">Loading progeny…</p>
+        <div *ngIf="sortedProgeny.length > 0; else noProgeny" class="row g-3">
+          <div class="col-6 col-lg-3" *ngFor="let item of sortedProgeny" >
+            <app-horse-link [horseId]="item.id"></app-horse-link>
           </div>
         </div>
-        <ng-template #noProgeny><p>No foals to display.</p></ng-template>
+        <ng-template #noProgeny><p *ngIf="!progenyLoading">No foals to display.</p></ng-template>
       </section>
-      <section>
-        <h6>Family Mares</h6>
-        <div class="line-nospacing"></div>
-        <div *ngIf="horse.family?.length > 0; else noGroups" class="row">
-          <app-horse-groups *ngIf="horse.id" [familyList]=horse.family></app-horse-groups>
+      <section class="detail-section" *ngIf="sortedAccolades.length > 0 || progenyAccolades.length > 0">
+        <header class="detail-heading">
+          <span class="section-icon" aria-hidden="true"><i class="fas fa-trophy"></i></span>
+          <div><h2>Accolades</h2><p>Show results and achievements</p></div>
+        </header>
+
+        <app-horse-accolades [horse]="horse" [accolades]="sortedAccolades" [progeny]="progenyAccolades"></app-horse-accolades>
+      </section>
+      <section class="detail-section" *ngIf="familyIds$ | async as familyIds">
+        <header class="detail-heading">
+          <span class="section-icon" aria-hidden="true"><i class="fas fa-users"></i></span>
+          <div><h2>Family Mares</h2><p>Related mares and family lines</p></div>
+        </header>
+        <div *ngIf="familyIds.length > 0; else noGroups" class="row">
+          <app-horse-groups [familyList]="familyIds" [horseId]="horse.id || horseID"></app-horse-groups>
         </div>
         <ng-template #noGroups><p>No relatives to display.</p></ng-template>
       </section>

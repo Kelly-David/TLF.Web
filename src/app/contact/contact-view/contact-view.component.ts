@@ -22,7 +22,7 @@ export class ContactViewComponent implements OnInit {
   public clubs!: Observable<any>;
   public linkByCountry!: Array<{ country: string; links: Array<any>; }>;
 
-  public searchTerm!: string;
+  public searchTerm = '';
   public selectedCountry!: string;
 
   constructor(
@@ -85,6 +85,21 @@ export class ContactViewComponent implements OnInit {
     this.subscription.complete();
   }
 
+  get filteredLinkGroups(): Array<{ country: string; links: Array<any> }> {
+    const term = this.searchTerm.trim().toLowerCase();
+    return (this.linkByCountry || [])
+      .filter(group => !this.selectedCountry || group.country === this.selectedCountry)
+      .map(group => ({
+        country: group.country,
+        links: group.links.filter(link => String(link.description || '').toLowerCase().includes(term))
+      }))
+      .filter(group => group.links.length > 0);
+  }
+
+  trackCountry(index: number, group: { country: string }): string {
+    return group.country;
+  }
+
   private setActiveView(route: string) {
 
     if (route === Strings.routeContact) {
@@ -94,7 +109,7 @@ export class ContactViewComponent implements OnInit {
     }
     else {
       this.title = Strings.titleLinks;
-      this.activeLink = Strings.titleLinks;
+      this.activeLink = Strings.routeLinks;
     }
   }
 

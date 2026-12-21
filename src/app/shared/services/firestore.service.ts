@@ -1,3 +1,4 @@
+import { trackPrerenderRead } from './prerender-readiness';
 import { Injectable } from '@angular/core';
 import { AngularFirestore, AngularFirestoreDocument, AngularFirestoreCollection, QueryFn } from '@angular/fire/compat/firestore';
 import { empty, identity, Observable, of } from 'rxjs';
@@ -29,16 +30,16 @@ export class FirestoreService {
   }
 
   col$<T>(ref: CollectionPredicate<T> | string, queryFn? : QueryFn): Observable<T[]> {
-    return this.col(ref, queryFn).valueChanges();
+    return trackPrerenderRead(this.col<T>(ref, queryFn).valueChanges(), String(ref));
   }
 
   /**
    * @description Firestore Document snapshot
    */
   doc$<T>(ref: DocPredicate<T>): Observable<T> {
-    return this.doc(ref).snapshotChanges().pipe(map(doc => {
+    return trackPrerenderRead(this.doc<T>(ref).snapshotChanges().pipe(map(doc => {
       return doc.payload.data() as T;
-    }));
+    })), String(ref));
   }
 
   /**

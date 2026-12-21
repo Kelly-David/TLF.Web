@@ -10,12 +10,17 @@ export interface V1Horse {
     breeder?: string;
     owner?: string;
     profile?: string;
+    sireProfile?: string;
+    damProfile?: string;
     filter?: string[];
     registration?: string[];
     family?: string[];
     info?: string[];
+    featured?: boolean;
     available?: boolean;
     sold?: boolean;
+    // price tier 1-4 shown on the Sales page (see Strings.salesPriceTiers); empty = price on request
+    priceTier?: number;
     progeny?: string[];
     pedigree?: {
         sire?: string;
@@ -35,4 +40,11 @@ export interface V1Horse {
     };
     // Show results / accolades
     accolades?: Array<{ year?: number; description?: string }>;
+}
+
+export interface V1HorseFamily {
+    updatedAt?: unknown;
+    id: string;
+    description: string;
+    members: string[];
 }

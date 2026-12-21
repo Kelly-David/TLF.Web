@@ -1,0 +1,27 @@
+<div class="accolades-grid">
+  <ng-container *ngIf="accolades.length">
+    <ng-container *ngTemplateOutlet="resultCard; context: { $implicit: horse, results: accolades, current: true }"></ng-container>
+  </ng-container>
+  <ng-container *ngFor="let foal of progeny">
+    <ng-container *ngTemplateOutlet="resultCard; context: { $implicit: foal, results: foal.accolades, current: false }"></ng-container>
+  </ng-container>
+</div>
+
+<ng-template #resultCard let-entry let-results="results" let-current="current">
+  <article class="accolades-item">
+    <header>
+      <h3>
+        <ng-container *ngIf="current; else horseLink">{{entry.name}}</ng-container>
+        <ng-template #horseLink><a [routerLink]="['/horse', horseRoute(entry.name)]">{{entry.name}}</a></ng-template>
+      </h3>
+      <p class="horse-details"><span *ngIf="entry.year">{{entry.year}} &middot; </span>{{entry.color | titlecase}}<span *ngIf="entry.color && entry.gender"> &middot; </span>{{entry.gender | titlecase}}</p>
+      <p class="parentage" *ngIf="entry.sire || entry.dam"><span>Parentage</span>{{entry.sire}} &times; {{entry.dam}}</p>
+    </header>
+    <ul class="results">
+      <li *ngFor="let result of results">
+        <span class="result-year" [attr.aria-label]="result.year ? null : 'Year not recorded'">{{result.year || '—'}}</span>
+        <span>{{result.description}}</span>
+      </li>
+    </ul>
+  </article>
+</ng-template>

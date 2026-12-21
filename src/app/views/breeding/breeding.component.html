@@ -2,9 +2,9 @@
 
 <div class="container">
   <ng-container *ngIf="activeLink === 'breeding/our-program'">
-    <h3>Our Breeding Program</h3>
-    <div class="line-nospacing"></div>
-    <p>
+    <section class="page-intro">
+      <div class="page-intro-copy">
+<p>
       At Turra Lodge Farm we breed American miniature horses. These horses are registered with the American
       Miniature
       Horse Association (AMHA), some are also registered with the American Miniature Horse Registry (AMHR), the
@@ -15,9 +15,16 @@
     </p>
     <p>The focus of our breeding program is to create small, beautiful and true to type American Miniature Horses.
     </p>
-    <h6>The 'Affair' Daughters</h6>
-    <div class="line-nospacing"></div>
-    <p>The majority of our mares descend from one of our original stallions
+      </div>
+    </section>
+
+    <section class="breed-section">
+      <header class="breed-heading">
+        <span class="breed-icon" aria-hidden="true"><i class="fas fa-horse"></i></span>
+        <h2>The 'Affair' Daughters</h2>
+      </header>
+      <div class="breed-copy">
+<p>The majority of our mares descend from one of our original stallions
       <strong>
         <a class="teal-text" [routerLink]="['/horse/donabi-uk-uno-romantic-affair']">Donabi UK Uno Romantic
           Affair</a>
@@ -33,35 +40,35 @@
       2014),
       TLF Afire Affair (born 2015) and TLF Starring Affair (born 2018).
     </p>
-    <div class="row">
-      <div class="col">
-        <figure class="figure">
-          <img class="img-fluid pb-1"
+      </div>
+      <div class="registry-media program-gallery">
+<figure class="figure">
+          <img class="img-fluid" loading="lazy" alt="TLF Painted Affair"
             src="https://firebasestorage.googleapis.com/v0/b/project-64c2c.appspot.com/o/uploads%2FlF6kBydFrp3wjRcz1WCP?alt=media&token=12efdeb5-5849-4bff-b58d-9932f3fce672">
           <figcaption class="figure-caption text-center">TLF Painted Affair
           </figcaption>
         </figure>
-      </div>
-      <div class="col">
-        <figure class="figure">
-          <img class="img-fluid pb-1"
+<figure class="figure">
+          <img class="img-fluid" loading="lazy" alt="TLF Afire Affair"
             src="https://firebasestorage.googleapis.com/v0/b/project-64c2c.appspot.com/o/uploads%2FrPC0M8GVPNYWaZMiWBME?alt=media&token=6b6cdb8b-f31e-4614-9a5f-5558ff2e7b49">
           <figcaption class="figure-caption text-center">TLF Afire Affair
           </figcaption>
         </figure>
-      </div>
-      <div class="col">
-        <figure class="figure">
-          <img class="img-fluid pb-1"
+<figure class="figure">
+          <img class="img-fluid" loading="lazy" alt="TLF Starring Affair"
             src="https://firebasestorage.googleapis.com/v0/b/project-64c2c.appspot.com/o/uploads%2F1wIMQSYu0PWS23pjWEZ7?alt=media&token=6d87eb7e-82f5-4244-b0ad-00c4e474af3c">
           <figcaption class="figure-caption text-center">TLF Starring Affair
           </figcaption>
         </figure>
       </div>
-    </div>
-    <h6>The 'Bolero' Daughters</h6>
-    <div class="line-nospacing"></div>
-    <p>In 2013, David worked for Alliance Miniatures, a breeding and training center run by Mike and Terry
+    </section>
+    <section class="breed-section">
+      <header class="breed-heading">
+        <span class="breed-icon" aria-hidden="true"><i class="fas fa-horse"></i></span>
+        <h2>The 'Bolero' Daughters</h2>
+      </header>
+      <div class="breed-copy">
+<p>In 2013, David worked for Alliance Miniatures, a breeding and training center run by Mike and Terry
       Hlavatovic in Texas. The farm's up and coming sire, SMO Bolero De Suerte, was proving to be a very
       successful show
       horse sire. Shortly after, Turra Lodge Farm acquired its first Bolero daughter.
@@ -72,68 +79,64 @@
       Grove Boleros Alessandra was her first offspring and is a World Reserve Champion weanling filly and European
       Champion. Our third Bolero daughter, Alliance Boleros Bella Luna arrived in 2025. She was bred by Mike and Terry being <output></output>
     </p>
-    <div class="row">
-      <div class="col">
-        <figure class="figure">
-          <img class="img-fluid pb-1"
+      </div>
+      <div class="registry-media program-gallery">
+<figure class="figure">
+          <img class="img-fluid" loading="lazy" alt="SMO Bolero De Suerte"
             src="https://firebasestorage.googleapis.com/v0/b/project-64c2c.appspot.com/o/layout%2FBolero.jpg?alt=media&token=8a166186-ef22-4b59-ada5-137818a1fffc">
           <figcaption class="figure-caption text-center">SMO Bolero De Suerte
           </figcaption>
         </figure>
-      </div>
-      <div class="col">
-        <figure class="figure">
-          <img class="img-fluid pb-1"
+<figure class="figure">
+          <img class="img-fluid" loading="lazy" alt="Exquisite Boleros Evangelista"
             src="https://firebasestorage.googleapis.com/v0/b/project-64c2c.appspot.com/o/layout%2FEve_3.jpg?alt=media&token=0a7c3e21-d78f-4c21-8385-6cd3d8a6f264">
           <figcaption class="figure-caption text-center">Exquisite Boleros Evangelista
           </figcaption>
         </figure>
-      </div>
-      <div class="col">
-        <figure class="figure">
-          <img class="img-fluid pb-1" 
+<figure class="figure">
+          <img class="img-fluid" loading="lazy" alt="Pecan Grove Boleros Alessandra"
           src="https://firebasestorage.googleapis.com/v0/b/project-64c2c.appspot.com/o/layout%2FAlex.jpg?alt=media&token=80ce1fff-ccd4-4f6b-b587-b05f8e8ea444">
           <figcaption class="figure-caption text-center">Pecan Grove Boleros Alessandra
           </figcaption>
         </figure>
       </div>
-    </div>
-    <h6>The American Shetlands</h6>
-    <div class="line-nospacing"></div>
-    <p>We were very excited to add three triple registered classic American Shetlands to our breeding program. These
+    </section>
+    <section class="breed-section">
+      <header class="breed-heading">
+        <span class="breed-icon" aria-hidden="true"><i class="fas fa-horse"></i></span>
+        <h2>The American Shetlands</h2>
+      </header>
+      <div class="breed-copy">
+<p>We were very excited to add three triple registered classic American Shetlands to our breeding program. These
       ponies are registered with the AMHA, AMHR and ASPC.
     </p>
-    <div class="row">
-      <div class="col">
-        <figure class="figure">
-          <img class="img-fluid pb-1"
+      </div>
+      <div class="registry-media program-gallery">
+<figure class="figure">
+          <img class="img-fluid" loading="lazy" alt="AE Sheza Rouge"
             src="https://firebasestorage.googleapis.com/v0/b/project-64c2c.appspot.com/o/uploads%2FR8M0Q04uhVcQFM8ZqtCJ?alt=media&token=2a2ece0c-f0e8-4c6a-afee-525755c9e209">
           <figcaption class="figure-caption text-center">AE Sheza Rouge
           </figcaption>
         </figure>
-      </div>
-      <div class="col">
-        <figure class="figure">
-          <img class="img-fluid pb-1"
+<figure class="figure">
+          <img class="img-fluid" loading="lazy" alt="Little Valley Roadmaster Sir Lancelot"
             src="https://firebasestorage.googleapis.com/v0/b/project-64c2c.appspot.com/o/uploads%2FeoKF5areSAgUVDmeFQSF?alt=media&token=d458eda4-5b4a-48dd-a81b-eea2d0949a7a">
-          <figcaption class="figure-caption text-center">Little Vally Roadmaster Sir Lancelot
+          <figcaption class="figure-caption text-center">Little Valley Roadmaster Sir Lancelot
           </figcaption>
         </figure>
-      </div>
-      <div class="col">
-        <figure class="figure">
-          <img class="img-fluid pb-1"
+<figure class="figure">
+          <img class="img-fluid" loading="lazy" alt="Little Valley Roadmaster Jules"
             src="https://firebasestorage.googleapis.com/v0/b/project-64c2c.appspot.com/o/uploads%2FQSFqsZKpmCj051VuDvW5?alt=media&token=a4d30846-1931-40df-b3b5-e6c3f051ec9a">
-          <figcaption class="figure-caption text-center">Little Vally Roadmaster Jules
+          <figcaption class="figure-caption text-center">Little Valley Roadmaster Jules
           </figcaption>
         </figure>
       </div>
-    </div>
+    </section>
   </ng-container>
   <ng-container *ngIf="activeLink === 'breeding/the-miniature-horse'">
-    <h3>The Miniature Horse</h3>
-    <div class="line-nospacing"></div>
-    <p class="text-justify">
+    <section class="page-intro">
+      <div class="page-intro-copy">
+<p class="text-justify">
       We chose the American miniature for their size and stature. They can be incredibly refined and beautiful.
       They are
       intelligent, restless and crave attention from humans. Mandatory DNA testing is also an important factor for
@@ -145,9 +148,16 @@
       world in a
       professional environment.
     </p>
-    <h4>The American Miniature Horse</h4>
-    <div class="line-spcaing"></div>
-    <p class="text-justify">
+      </div>
+    </section>
+
+    <section class="breed-section">
+      <header class="breed-heading">
+        <span class="breed-icon" aria-hidden="true"><i class="fas fa-horse"></i></span>
+        <h2>The American Miniature Horse</h2>
+      </header>
+      <div class="breed-copy">
+<p class="text-justify">
       The American Miniature Horse is a beautiful, small, well balanced horse that if all reference to size were
       eliminated, would have the same conformational proportions of other full sized light breeds. The mares
       demonstrate refinement and feminine qualities. The mature stallions show boldness and masculinity. The
@@ -157,7 +167,7 @@
       suppleness of the shoulders and engaged hocks. In judging when characteristics are almost equal, preference
       must be given to the smaller horse.
     </p>
-    <p class="text-justify">American miniature horses are registered with the American Miniature Horse Association
+<p class="text-justify">American miniature horses are registered with the American Miniature Horse Association
       (AMHA) and the American
       Miniature
       Horse Registry (AMHR). These horses are
@@ -165,11 +175,16 @@
       gentle,
       sensible, willing to cooperate and easy to train.
     </p>
-    <div class="row">
-      <div class="col">
-        <h6>American Miniature Horse Association</h6>
-        <div class="line-nospacing"></div>
-        <p class="text-justify">
+      </div>
+    </section>
+    <section class="breed-section">
+      <header class="breed-heading">
+        <span class="breed-icon registry-badge" aria-hidden="true">AMHA</span>
+        <h2>American Miniature Horse Association</h2>
+      </header>
+      <div class="registry-layout">
+        <div class="breed-copy">
+<p class="text-justify">
           The American Miniature Horse Association is the world's leading Miniature Horse registry with over
           200,000
           horses registered and more than 10,000 members in 38 countries and provinces. Founded in 1978, AMHA
@@ -181,23 +196,29 @@
           from the
           last hairs of the mane.
         </p>
-        <a href="https://www.amha.org/">
-          <footer class="blockquote-footer mb-3">Source: <cite title="Source Title">The American Miniature
-              Horse
-              Association</cite></footer>
-        </a>
-        <div class="ratio ratio-16x9 mb-4">
-          <iframe src="https://www.youtube.com/embed/UdQUpw4ZH-E" allowfullscreen></iframe>
+          <a class="registry-source" href="https://www.amha.org/">Source: The American Miniature Horse Association <i class="fas fa-external-link-alt" aria-hidden="true"></i></a>
         </div>
-        <h6>American Miniature Horse Registry</h6>
-        <div class="line-nospacing"></div>
-        <p class="text-justify">The American Miniature Horse Registry is the original registry for the Miniature
+        <div class="registry-media">
+<div class="ratio ratio-16x9 mb-4">
+          <iframe src="https://www.youtube.com/embed/UdQUpw4ZH-E" title="AMHA World Show" loading="lazy" allowfullscreen></iframe>
+        </div>
+        </div>
+      </div>
+    </section>
+    <section class="breed-section">
+      <header class="breed-heading">
+        <span class="breed-icon registry-badge" aria-hidden="true">AMHR</span>
+        <h2>American Miniature Horse Registry</h2>
+      </header>
+      <div class="registry-layout">
+        <div class="breed-copy">
+<p class="text-justify">The American Miniature Horse Registry is the original registry for the Miniature
           Horse in the United States.
           Registering as many as 10,000 horses each year and hosting an annual national show, AMHR recognizes
           two sizes
           and is the most comprehensive small equine option.
         </p>
-        <p class="text-justify">
+<p class="text-justify">
           Division "A" Miniatures are up to 34" in height while the Division "B" Miniatures are between 34"
           and 38"
           tall. Unlike the majority of most equine breeds, miniature horses are measured at the last hair of
@@ -208,136 +229,110 @@
           Miniature Horse
           Registry.
         </p>
-        <a href="https://www.shetlandminiature.com/registries/amhr">
-          <footer class="blockquote-footer mb-3">Source: <cite title="Source Title">The American Miniature
-              Horse
-              Registry</cite></footer>
-        </a>
-        <figure class="figure">
+          <a class="registry-source" href="https://www.shetlandminiature.com/registries/amhr">Source: The American Miniature Horse Registry <i class="fas fa-external-link-alt" aria-hidden="true"></i></a>
+        </div>
+        <div class="registry-media">
+<figure class="figure">
           <img
             src="https://firebasestorage.googleapis.com/v0/b/project-64c2c.appspot.com/o/layout%2Fmidnight.jpg?alt=media&token=70490824-be97-4643-9e12-be4dd0d0c7b9"
-            class="img-fluid pb-1" alt="Black Mountain Majestic Midnight">
+            class="img-fluid" loading="lazy" alt="Black Mountain Majestic Midnight">
           <figcaption class="figure-caption text-center">Black Mountain Majestic Midnight - AMHA & AMHR
             Stallion
           </figcaption>
         </figure>
+        </div>
       </div>
-      <div class="col">
-        <h6>American Shetland Pony Club</h6>
-        <div class="line-nospacing"></div>
-        <p class="text-justify">The American Shetland Pony is a culmulation of more than 120 years of selective
+    </section>
+    <section class="breed-section">
+      <header class="breed-heading">
+        <span class="breed-icon registry-badge" aria-hidden="true">ASPC</span>
+        <h2>American Shetland Pony Club</h2>
+      </header>
+      <div class="registry-layout">
+        <div class="breed-copy">
+<p class="text-justify">The American Shetland Pony is a culmination of more than 120 years of selective
           breeding for refinement,
           animation and motion. Breeding programs dating back to the 1800s have brought the breed far from the
           pony
           native to
-          the Shetland Isles. The result - a refined, elegant, slender-necked show pony thats exhibits beauty,
+          the Shetland Isles. The result - a refined, elegant, slender-necked show pony that exhibits beauty,
           animation
           and graceful movement.</p>
-        <figure class="figure">
-          <img
-            src="https://firebasestorage.googleapis.com/v0/b/project-64c2c.appspot.com/o/layout%2Flotto.jpg?alt=media&token=94300ccb-ccfc-40b5-a22b-8d42ec3b2a3e"
-            class="img-fluid pb-1" alt="LV Roadmasters Sir Lancelot">
-          <figcaption class="figure-caption text-center">LV Roadmasters Sir Lancelot - AMHA, AMHR & ASPC
-            Stallion
-          </figcaption>
-        </figure>
-        <p class="text-justify">American Shetland Ponies may measure up to 46 inches at the withers so naturally
-          thet tend to exhibit longer
+<p class="text-justify">American Shetland Ponies may measure up to 46 inches at the withers so naturally
+          they tend to exhibit longer
           legs, tighter barrels and longer necks than the American miniature horse. Many shetlands mature
           under 38
           inches making them eligible to be dual registered with the AMHR as B-division American miniature
           horses. There
           are also a small amount of American shetlands maturing under 34 inches being eligible to be triple
           registered
-          minature horses with the AMHR and the AMHA. </p>
-        <p class="text-justify">The ASPC Registry was the beginning of the American Shetland Pony Club, Inc. and
+          miniature horses with the AMHR and the AMHA. </p>
+<p class="text-justify">The ASPC Registry was the beginning of the American Shetland Pony Club, Inc. and
           is the main breed registry
           of the organization - the American Shetland Pony.</p>
-        <p class="text-justify">In recent years, the American Shetland pony is growing in popularty among
+<p class="text-justify">In recent years, the American Shetland pony is growing in popularity among
           miniature horse breeders in the
-          U.S. and Europe. Triple registered ponies are being incoroporated into miniature horse breeding
+          U.S. and Europe. Triple registered ponies are being incorporated into miniature horse breeding
           programs to
           further enhance horse-like features and drive a contemporary look. </p>
-        <figure class="figure">
+        </div>
+        <div class="registry-media">
+<figure class="figure">
+          <img
+            src="https://firebasestorage.googleapis.com/v0/b/project-64c2c.appspot.com/o/layout%2Flotto.jpg?alt=media&token=94300ccb-ccfc-40b5-a22b-8d42ec3b2a3e"
+            class="img-fluid" loading="lazy" alt="LV Roadmasters Sir Lancelot">
+          <figcaption class="figure-caption text-center">LV Roadmasters Sir Lancelot - AMHA, AMHR & ASPC
+            Stallion
+          </figcaption>
+        </figure>
+<figure class="figure">
           <img
             src="https://firebasestorage.googleapis.com/v0/b/project-64c2c.appspot.com/o/layout%2Feve_2.jpg?alt=media&token=29b02934-edf8-4ddc-bdbd-0ae19f0a35b9"
-            class="img-fluid pb-1" alt="LV Roadmasters Sir Lancelot">
+            class="img-fluid" loading="lazy" alt="Exquisite Boleros Evangelista">
           <figcaption class="figure-caption text-center">Exquisite Boleros Evangelista - AMHA & AMHR mare
             carrying 75%
             ASPC blood.
           </figcaption>
         </figure>
-      </div>
-    </div>
-  </ng-container>
-  <ng-container *ngIf="activeLink === 'breeding/expected-foals'">
-    <h3>Expected Foals</h3>
-    <div class="line-nospacing"></div>
-
-    <p>We are expecting our just three foals in 2026, from three of our favourite crosses! It is possible some of these foals may be for sale. If you would like information on any of these combinations
-      please
-      <strong><a class="teal-text" [routerLink]="['/contact']">contact us.</a></strong>
-
-    <h6>2026 Expected Foals</h6>
-
-    <section>
-      <div class="row">
-        <div class="col-lg-6">
-          <img
-            src="https://firebasestorage.googleapis.com/v0/b/project-64c2c.appspot.com/o/uploads%2FOf56E4718298Q1e0U1Uv?alt=media&token=24ed398f-2ea1-40d0-866d-5465b0d8bdf9"
-            alt="thumbnail" class="img-fluid">
-        </div>
-        <div class="col-lg-6">
-          <!-- <small>{{horse.id}}</small> -->
-          <h3 class="horse-name">{{'Black Moutain Majestic Midnight' | uppercase}}</h3>
-          <div class="horse-parentage">
-            {{'Seqouia Majestic Mime' | uppercase}} &times; {{'Alliance Miss Virginia' | uppercase}}
-          </div>
-          <div>AMHA/AMHR American Miniature Stallion</div>
-          <div class="line-nospacing"></div>
-
-          <h4>Mares in foal</h4>
-          <div class="accolade-horse">
-            <div>
-              <span class="name">{{'Pecan Grove Boleros Alessandra' | uppercase}}</span>&nbsp;AMHA/AMHR American
-              Miniature Mare
-            </div>
-            <div>
-              <span class="name">{{'AE Sheza Rouge' | uppercase}}</span>&nbsp;AMHA/AMHR/ASPC American
-              Shetland Mare
-            </div>
-            <div>
-              <span class="name">{{'Exqusiste Boleros Evangelista' | uppercase}}</span>&nbsp;AMHA/AMHR American
-              Miniature Mare
-            </div>
-          </div>
         </div>
       </div>
     </section>
+  </ng-container>
+  <ng-container *ngIf="activeLink === 'breeding/expected-foals'">
+    <section class="page-intro">
+      <div class="page-intro-copy">
+<p>It is possible some of these foals may be for sale. If you would like information on any of these combinations please
+      <strong><a class="teal-text" [routerLink]="['/contact']">contact us.</a></strong>
+    </p>
+      </div>
+    </section>
 
-    <!-- <div class="row d-flex justify-content-center">
-      <div class="col-12 pb-4" *ngFor="let foal of expectedFoals$ | async">
-
-        <div class="pb-3 split-card">
-          <div class="row">
-            <div class="col">
-              <div class="card flex-container">
-                <div class="card-body card-body-image col-lg-4">
-                  <app-horse-link [horseId]="foal.sire"></app-horse-link>
-                </div>
-                <div class="card-body align-self-center text-center col-lg-4">
-                  <h4>{{GetMonthString(foal.month)}} {{yearToDisplay}}</h4>
-                  <p class="info">{{foal.registration}}</p>
-                  <p>{{foal.description}}</p>
-                </div>
-                <div class="card-body card-body-image col-lg-4">
-                  <app-horse-link [horseId]="foal.dam"></app-horse-link>
-                </div>
-              </div>
-            </div>
+    <section class="breed-section">
+      <header class="breed-heading">
+        <span class="breed-icon" aria-hidden="true"><i class="far fa-calendar-alt"></i></span>
+        <h2>2027 Expected Foal</h2>
+      </header>
+      <div class="expected-layout">
+        <article class="expected-sire">
+          <img src="https://firebasestorage.googleapis.com/v0/b/project-64c2c.appspot.com/o/uploads%2FOf56E4718298Q1e0U1Uv?alt=media&token=24ed398f-2ea1-40d0-866d-5465b0d8bdf9" alt="Black Mountain Majestic Midnight" loading="lazy">
+          <div class="sire-caption">
+            <span class="breeding-label">Sire</span>
+            <h3><a [routerLink]="['/horse/black-mountain-majestic-midnight']">Black Mountain Majestic Midnight</a></h3>
+            <p>AMHA/AMHR American Miniature Stallion</p>
+            <p class="sire-parentage">Sequoia Majestic Mime &times; Alliance Miss Virginia</p>
           </div>
+        </article>
+        <div class="expected-mares">
+          <h3>Mare in Foal</h3>
+          <p class="expected-note">Expected in 2027, by Black Mountain Majestic Midnight.</p>
+          <ul class="mare-list">
+            <li>
+              <a [routerLink]="['/horse/alliance-boleros-bella-luna']">Alliance Boleros Bella Luna</a>
+              <p>AMHA/AMHR American Miniature Mare</p>
+            </li>
+          </ul>
         </div>
       </div>
-    </div> -->
+    </section>
   </ng-container>
 </div>

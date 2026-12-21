@@ -120,25 +120,18 @@
                 </div>
             </div>
 
-            <!-- Progeny multi-select -->
+            <!-- Searchable progeny picker -->
             <div class="col">
-                <label class="form-label">Progeny</label>
-                <div class="input-group mb-3">
-                    <select class="form-select" multiple formControlName="FormProgeny">
-                        <option *ngFor="let h of allHorses" [value]="h.Id">{{h.Name}} ({{h.Id}})</option>
-                    </select>
-                </div>
-                <div *ngIf="FormProgeny?.length">
-                    <small class="text-muted">Selected: {{FormProgeny.length}} progeny</small>
-                </div>
-
-                <!-- Visible selected progeny list -->
-                <div *ngIf="selectedProgeny?.length" class="mt-2">
-                    <div *ngFor="let p of selectedProgeny" class="d-flex align-items-center mb-1">
-                        <div class="flex-grow-1">{{p.Name}} <small class="text-muted">({{p.Id}})</small></div>
-                        <button class="btn btn-sm btn-outline-danger ms-2" type="button" (click)="RemoveProgeny(p.Id)">Remove</button>
-                    </div>
-                </div>
+                <label class="form-label" for="progeny-picker">Progeny</label>
+                <ng-select [items]="allHorses" bindLabel="Name" bindValue="Id"
+                    formControlName="FormProgeny" labelForId="progeny-picker"
+                    [multiple]="true" [closeOnSelect]="false" [hideSelected]="true"
+                    [clearSearchOnAdd]="true" [clearable]="false" [clearOnBackspace]="false"
+                    [virtualScroll]="true" placeholder="Search and add horses"
+                    notFoundText="No matching horses available">
+                </ng-select>
+                <div class="form-text">Search by name and select horses to add them. Remove a selected horse using its &times; button.</div>
+                <small *ngIf="FormProgeny?.length" class="text-muted">{{FormProgeny.length}} selected</small>
 
                 <!-- Pedigree editing section -->
                 <div class="col mt-3">
@@ -214,6 +207,15 @@
                 </div>
             </div>
 
+            <div class="row py-2">
+                <div class="col">
+                    <div class="form-check">
+                        <input class="form-check-input" type="checkbox" id="featuredCheck" formControlName="FormFeatured">
+                        <label class="form-check-label" for="featuredCheck">Featured on home page</label>
+                    </div>
+                </div>
+            </div>
+
             <!-- Available / Sold flags -->
             <div class="row py-2">
                 <div class="col">
@@ -225,6 +227,15 @@
                         <input class="form-check-input" type="checkbox" id="soldCheck" formControlName="FormSold">
                         <label class="form-check-label" for="soldCheck">Sold</label>
                     </div>
+                </div>
+            </div>
+            <div class="row pb-2" *ngIf="FormAvailable">
+                <div class="col-md-6">
+                    <label class="form-label" for="priceTierSelect">Price guide (shown on the Sales page)</label>
+                    <select class="form-select" id="priceTierSelect" formControlName="FormPriceTier">
+                        <option [ngValue]="null">Price on request</option>
+                        <option *ngFor="let t of priceTiers" [ngValue]="t.tier">{{'€€€€'.slice(0, t.tier)}} &nbsp; {{t.label}}</option>
+                    </select>
                 </div>
             </div>
 
@@ -262,7 +273,7 @@
         </div>
         <div class="col-4">
 
-            <app-image-upload [imageUrl]="FormProfile" (changes)="UpdateProfile($event)"></app-image-upload>
+            <app-image-upload [imageUrl]="FormProfile" (changes)="UpdateProfile($event)" (uploadingChange)="SetImageUploadState('profile', $event)"></app-image-upload>
 
             <div class="mt-2">
               <label class="form-label small">Add gallery images</label>
@@ -292,15 +303,37 @@
                 </div>
             </div>
 
-            <app-list-group [title]="'Families'" [items]="familyList" [source]="familyCollection"
-                (changes)="UpdateFamilyList($event)">
-            </app-list-group>
+            <app-horse-family-editor [horseId]="FormId" [horses]="allHorses"></app-horse-family-editor>
+            <details class="mt-3">
+                <summary>Additional families to display (optional)</summary>
+                <p class="form-text">Families this horse belongs to appear automatically. Use this only to display another family without adding this horse as a member.</p>
+                <app-list-group [title]="'Additional families'" [items]="familyList" [source]="familyCollection"
+                    (changes)="UpdateFamilyList($event)">
+                </app-list-group>
+            </details>
 
         </div>
     </div>
 
+    <section class="card my-3" aria-labelledby="parent-photos-heading">
+      <div class="card-header" id="parent-photos-heading">Parent photos</div>
+      <div class="card-body">
+        <p class="form-text">Upload one photo for each parent. Names and parentage come from the horse and pedigree fields. Save the horse after uploading or removing a photo.</p>
+        <div class="row g-4">
+          <div class="col-12 col-md-6">
+            <app-image-upload label="Sire photo" [imageUrl]="FormSireProfile" [allowRemove]="true"
+              (changes)="UpdateParentProfile('Sire', $event)" (uploadingChange)="SetImageUploadState('sire', $event)"></app-image-upload>
+          </div>
+          <div class="col-12 col-md-6">
+            <app-image-upload label="Dam photo" [imageUrl]="FormDamProfile" [allowRemove]="true"
+              (changes)="UpdateParentProfile('Dam', $event)" (uploadingChange)="SetImageUploadState('dam', $event)"></app-image-upload>
+          </div>
+        </div>
+      </div>
+    </section>
+
     <div class="d-flex justify-content-between pb-2">
-        <button type="submit" class="btn btn-form" [disabled]="form.invalid">Save</button>
+        <button type="submit" class="btn btn-form" [disabled]="form.invalid || imageUploads.size > 0">Save</button>
         <p (click)="DeleteHorse()">Delete</p>
         </div>
     

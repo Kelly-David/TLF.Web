@@ -3,7 +3,6 @@ export class Strings {
     // Collections
     static horsesCollection           = 'horses' as string;
     static routesCollection           = 'routes' as string;
-    static V1featuredHorsesCollection = 'featuredhorses' as string;
     static V1horseCollection          = 'horse' as string;
     static V1routeCollection          = 'horseroute' as string;
     static V1fileCollection           = 'file' as string;
@@ -15,7 +14,7 @@ export class Strings {
 
     // View Content
     static metaDataName         = 'Description' as string;
-    static metaDataContent      = 'Turra Lodge Farm breeding American miniature horses, pygmy goats, miniature pigs in Ireland. AMHA, AMHR, ASPC, BMHS registered miniature horses for sale in Ireland. Turra Lodge Farm, Ballickmoyler, Carlow.' as string;
+    static metaDataContent      = 'Turra Lodge Farm is a family-owned American Miniature Horse breeding farm in Carlow, Ireland. Explore our horses, breeding programme, show results and horses for sale.' as string;
     
     static titleIndex                = "TLF | American Miniature Horses" as string;
     static titleOurFarm              = "Our Farm" as string;
@@ -46,5 +45,18 @@ export class Strings {
     static routeContact              = "contact" as string;
     static routeLinks                = "links" as string;
     static routeLogout               = "logout" as string;
+
+    // Sales
+    static salesEmail                = "info@turralodgefarm.com" as string;
+    static salesPhone                = "+353862497348" as string;
+    static salesPhoneDisplay         = "+353 (0)86 249 7348" as string;
+    static salesPriceOnRequest       = "Price on request" as string;
+    // price tiers shown as € to €€€€ on the Sales page key; edit labels here
+    static salesPriceTiers: Array<{ tier: number; label: string }> = [
+        { tier: 1, label: 'Under €2,000' },
+        { tier: 2, label: '€2,000 – €3,500' },
+        { tier: 3, label: '€3,500 – €5,000' },
+        { tier: 4, label: 'Over €5,000' }
+    ];
 
 }

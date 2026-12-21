@@ -28,8 +28,11 @@
     "rewrites": [
       {
         "source": "**",
-        "destination": "/index.html"
+        "destination": "/app-shell.html"
       }
+    ],
+    "predeploy": [
+      "npm run verify:prerender"
     ]
   }
 }

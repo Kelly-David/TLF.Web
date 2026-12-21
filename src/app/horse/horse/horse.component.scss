@@ -1,14 +1,112 @@
 .table-responsive {
-
-    tr:first-child {
-        td:first-child {
-            color: #231942;
-            font-weight: bold;
-        }
-    } 
-
     td {
         vertical-align: middle;
         font-size: 1em;
     }
 }
+:host { display: block; }
+
+.back-link {
+    display: inline-flex;
+    gap: 0.6rem;
+    align-items: center;
+    margin-bottom: 1.75rem;
+    color: var(--theme-primary);
+    font-weight: 500;
+}
+.back-link:hover { text-decoration: underline; }
+.back-link:focus-visible { outline: 2px solid var(--theme-primary); outline-offset: 4px; }
+
+@media (max-width: 575.98px) {
+    .back-link { margin-bottom: 1.25rem; }
+}
+
+
+section.detail-section {
+    margin: 0 0 2rem;
+    padding: 1.5rem;
+    background: var(--theme-surface);
+    border: 1px solid var(--theme-border);
+    border-top: 3px solid var(--theme-secondary);
+    border-radius: 6px;
+    color: var(--theme-text);
+    font-weight: 400;
+}
+.detail-heading {
+    display: flex;
+    align-items: center;
+    gap: 1rem;
+    margin-bottom: 1.5rem;
+}
+.section-icon {
+    display: grid;
+    place-items: center;
+    flex: 0 0 44px;
+    height: 44px;
+    background: var(--theme-highlight);
+    color: var(--theme-primary);
+    border-radius: 50%;
+    font-size: 1rem;
+}
+.detail-heading h2 {
+    color: var(--theme-primary);
+    font-size: 1.65rem;
+    line-height: 1.2;
+    letter-spacing: 0.04em;
+    margin: 0 0 0.25rem;
+}
+.detail-heading p { margin: 0; color: var(--theme-muted); font-size: 0.8rem; }
+.detail-section > p { color: var(--theme-muted); }
+.pedigree-chart .table {
+    min-width: 600px;
+    margin: 0;
+    border-collapse: separate;
+    border-spacing: 8px;
+    table-layout: fixed;
+}
+.pedigree-chart th { font-size: 0.65rem; letter-spacing: 0.05em; text-transform: uppercase; }
+.pedigree-chart td { font-size: 0.75rem; padding: 0; }
+.pedigree-chart td > div {
+    background: var(--theme-highlight);
+    border-left: 2px solid var(--theme-secondary);
+    border-radius: 3px;
+    padding: 0.75rem 0.5rem;
+    overflow-wrap: anywhere;
+}
+.pedigree-chart:focus-visible { outline: 2px solid var(--theme-primary); outline-offset: 3px; }
+@media (max-width: 575.98px) {
+    section.detail-section { padding: 1rem; }
+    .detail-heading { gap: 0.75rem; }
+}
+
+/* For sale panel (shown when the horse is flagged Available) */
+.horse-for-sale {
+    margin: 1.75rem 0;
+    padding: 1.25rem;
+    background: var(--theme-highlight);
+    border: 1px solid var(--theme-border);
+    border-top: 3px solid var(--theme-primary);
+    border-radius: 6px;
+}
+.for-sale-badge {
+    display: inline-block;
+    padding: 0.3rem 0.7rem;
+    border-radius: 999px;
+    background: var(--theme-primary);
+    color: var(--theme-on-primary);
+    font-size: 0.65rem;
+    font-weight: 600;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+}
+.for-sale-price { margin: 0.85rem 0 0; font-size: 0.95rem; font-weight: 500; line-height: 1.4; }
+.for-sale-label {
+    display: block;
+    color: var(--theme-primary);
+    font-size: 0.65rem;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    margin-bottom: 0.2rem;
+}
+.for-sale-link:focus-visible { outline: 2px solid var(--theme-primary); outline-offset: 2px; }
+.for-sale-link { display: inline-block; margin-top: 0.85rem; color: var(--theme-primary); font-size: 0.8rem; font-weight: 500; }

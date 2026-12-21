@@ -4,9 +4,11 @@
   "scripts": {
     "ng": "ng",
     "start": "ng serve",
-    "build": "ng build",
+    "build": "node scripts/build.cjs",
     "watch": "ng build --watch --configuration development",
-    "test": "ng test"
+    "test": "ng test",
+    "prerender": "node scripts/prerender.cjs",
+    "verify:prerender": "node scripts/verify-prerender.cjs"
   },
   "private": true,
   "dependencies": {
@@ -50,6 +52,7 @@
     "karma-coverage": "~2.0.3",
     "karma-jasmine": "~4.0.0",
     "karma-jasmine-html-reporter": "~1.7.0",
+    "playwright": "^1.64.1",
     "typescript": "~4.5.5"
   }
 }

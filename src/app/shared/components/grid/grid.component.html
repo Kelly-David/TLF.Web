@@ -1,3 +1,10 @@
+<div class="thumbnail-strip" *ngIf="thumbnailStrip; else tiles" aria-label="Photo gallery">
+  <button type="button" *ngFor="let image of imagesContent; let i = index"
+    (click)="gridCardClickEvent(image.Id)" [attr.aria-label]="'Enlarge photo ' + (i + 1)">
+    <img [src]="image.PathToThumbnail" [alt]="image.AltText" loading="lazy">
+  </button>
+</div>
+<ng-template #tiles>
 <div class="row">
 
     <div [ngClass]="'col-6 col-lg-' + colWidth + ' p-0'"  *ngFor="let image of imagesContent">
@@ -5,3 +12,4 @@
     </div>
 
 </div>
+</ng-template>

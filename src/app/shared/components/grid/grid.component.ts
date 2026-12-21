@@ -16,6 +16,7 @@ export class GridComponent implements OnInit, OnChanges, OnDestroy {
 
   @Input() imagesContent!: Image[];
   @Input() colWidth = 4 as number;
+  @Input() thumbnailStrip = false;
 
   private modalRef!: NgbModalRef
   private subscription!: Subscription
@@ -66,7 +67,7 @@ export class GridComponent implements OnInit, OnChanges, OnDestroy {
   }
 
   private open(id: string) {
-    this.modalRef = this.modalService.open(LightboxContentComponent, { size: 'lg', centered: true });
+    this.modalRef = this.modalService.open(LightboxContentComponent, { size: 'lg', centered: true, windowClass: 'photo-lightbox', backdropClass: 'photo-lightbox-backdrop', ariaLabelledBy: 'lightbox-caption' });
     this.modalRef.componentInstance.image = this.imagesContent.filter(item => item.Id === id)[0];
   }
 

@@ -5,6 +5,7 @@ import { take, filter } from 'rxjs/operators';
 import { ListItem, FormEvent, ActionType, CrudAction } from '../../shared/models/web.models';
 import { V1Horse } from 'src/app/shared/models/v1.model';
 import { Subscription } from 'rxjs';
+import { Strings } from 'src/app/shared/strings';
 import { MediaService } from '../../shared/services/media.service';
 
 @Component({
@@ -28,22 +29,20 @@ export class HorseEditComponent implements OnChanges, OnInit, OnDestroy {
   public allHorses = [] as Array<{ Id?: string; Name?: string }>;
   public copiedPedigree: any = undefined;
   public ActionType = ActionType;
-  public selectedProgeny: Array<{ Id?: string; Name?: string }> = [];
   public horseImages: Array<any> = [];
   public deletingImages = new Set<string>();
   public cleaningUp = false;
   public uploadingImage = false;
+  public imageUploads = new Set<string>();
   public selectedGalleryFiles: File[] = [];
  
   constructor(private horseService: HorseService, private formBuilder: FormBuilder, private mediaService: MediaService) {
     
     this.loaded = false;
 
-    this.horseService.V1GetFamilyCollection().pipe(take(1)).pipe(filter(data => !!data))
-      .subscribe(data => {
-
-        this.familyCollection = data.map((item: any) => ({ Id: item.id, Value: item.description }))
-      });
+    this.subscriptions.push(this.horseService.V1GetFamilyCollection().subscribe(data => {
+      this.familyCollection = data.map(item => ({ Id: item.id, Value: item.description }));
+    }));
 
     this.form = this.formBuilder.group({
       'FormId': [{ value: '', disabled: true }, [Validators.required]],
@@ -55,6 +54,8 @@ export class HorseEditComponent implements OnChanges, OnInit, OnDestroy {
       'FormGender': ['', [Validators.required]],
       'FormHeight': ['', [Validators.required]],
       'FormProfile': ['', [Validators.required]],
+      'FormSireProfile': [''],
+      'FormDamProfile': [''],
       'FormOwner': ['', [Validators.required]],
       'FormBreeder': ['', [Validators.required]],
       'FormCheckAMHA': [],
@@ -67,8 +68,10 @@ export class HorseEditComponent implements OnChanges, OnInit, OnDestroy {
       'FormCheckFilterShowing': [],
       'FormCheckFilterMare': [],
       'FormCheckFilterFoal': [],
+      'FormFeatured': [false],
       'FormAvailable': [],
       'FormSold': [],
+      'FormPriceTier': [null],
       'FormProgeny': [[]],
       // reactive accolades form array
       'FormAccolades': this.formBuilder.array([]),
@@ -95,9 +98,6 @@ export class HorseEditComponent implements OnChanges, OnInit, OnDestroy {
     this.horseService.horses().pipe(take(1)).pipe(filter(data => !!data)).subscribe(data => {
       this.allHorses = data.map((item: any) => ({ Id: item.id, Name: item.name }));
       
-      // initialize selectedProgeny from current form value (if any)
-      const current = this.form.get('FormProgeny')?.value || [];
-      this.selectedProgeny = (current || []).map((id: string) => this.allHorses.find(h => h.Id === id)).filter(Boolean) as any[];
     });
 
     // mutual exclusivity: if Available checked, clear Sold; if Sold checked, clear Available
@@ -119,14 +119,6 @@ export class HorseEditComponent implements OnChanges, OnInit, OnDestroy {
       this.subscriptions.push(sub1, sub2);
     }
 
-    // update selectedProgeny when FormProgeny changes
-    const progenyControl = this.form.get('FormProgeny');
-    if (progenyControl) {
-      const subP = progenyControl.valueChanges.subscribe((ids: string[]) => {
-        this.selectedProgeny = (ids || []).map((id: string) => this.allHorses.find(h => h.Id === id)).filter(Boolean) as any[];
-      });
-      this.subscriptions.push(subP);
-    }
   }
 
   ngOnDestroy(): void {
@@ -136,6 +128,7 @@ export class HorseEditComponent implements OnChanges, OnInit, OnDestroy {
   ngOnChanges(): void {
 
     this.loaded = false;
+    this.imageUploads.clear();
     this.infoList = [];
 
     if (this.input != undefined) {
@@ -239,6 +232,8 @@ export class HorseEditComponent implements OnChanges, OnInit, OnDestroy {
       FormGender: data.gender ? data.gender : '',
       FormHeight: data.height ? data.height : '',
       FormProfile: data.profile ? data.profile : '',
+      FormSireProfile: data.sireProfile || '',
+      FormDamProfile: data.damProfile || '',
       FormOwner: data.owner ? data.owner : '',
       FormBreeder: data.breeder ? data.breeder : '',
       FormCheckAMHA: false,
@@ -251,8 +246,10 @@ export class HorseEditComponent implements OnChanges, OnInit, OnDestroy {
       FormCheckFilterShowing: false,
       FormCheckFilterMare: false,
       FormCheckFilterFoal: false,
+      FormFeatured: data.featured === true,
       FormAvailable: data.available === true,
       FormSold: data.sold === true,
+      FormPriceTier: data.priceTier ? data.priceTier : null,
       FormProgeny: data.progeny ? data.progeny : [],
       // pedigree patching
       FormPedigreeSire: data.pedigree?.sire ? data.pedigree.sire : '',
@@ -470,6 +467,8 @@ export class HorseEditComponent implements OnChanges, OnInit, OnDestroy {
   get FormYear() { return this.form.get('FormYear')?.value }
   get FormGender() { return this.form.get('FormGender')?.value }
   get FormHeight() { return this.form.get('FormHeight')?.value }
+  get FormSireProfile() { return this.form.get('FormSireProfile')?.value as string }
+  get FormDamProfile() { return this.form.get('FormDamProfile')?.value as string }
   get FormProfile() { return this.form.get('FormProfile')?.value as string }
   get FormOwner() { return this.form.get('FormOwner')?.value }
   get FormBreeder() { return this.form.get('FormBreeder')?.value }
@@ -485,6 +484,9 @@ export class HorseEditComponent implements OnChanges, OnInit, OnDestroy {
   get FormCheckFilterFoal() { return this.form.get('FormCheckFilterFoal')?.value }
   get FormAvailable() { return this.form.get('FormAvailable')?.value }
   get FormSold() { return this.form.get('FormSold')?.value }
+  public priceTiers = Strings.salesPriceTiers;
+
+  get FormPriceTier() { return this.form.get('FormPriceTier')?.value as number | null }
   get FormProgeny() { return this.form.get('FormProgeny')?.value as string[] }
   // Pedigree getters
   get FormPedigreeSire() { return this.form.get('FormPedigreeSire')?.value }
@@ -544,6 +546,17 @@ export class HorseEditComponent implements OnChanges, OnInit, OnDestroy {
     this.familyList = list;
   }
 
+  public UpdateParentProfile(parent: 'Sire' | 'Dam', url: string) {
+    const control = this.form.get(`Form${parent}Profile`);
+    control?.setValue(url);
+    control?.markAsDirty();
+  }
+
+  public SetImageUploadState(kind: string, uploading: boolean) {
+    if (uploading) this.imageUploads.add(kind);
+    else this.imageUploads.delete(kind);
+  }
+
   public UpdateProfile(url: string) {
     this.form.patchValue({ FormProfile: url });
   }
@@ -558,6 +571,8 @@ export class HorseEditComponent implements OnChanges, OnInit, OnDestroy {
 
   public SaveForm() {
 
+    if (this.imageUploads.size || this.form.invalid) return;
+
     if (confirm("Are you sure?")) {
       this.horse = {
         id: this.FormId,
@@ -571,6 +586,9 @@ export class HorseEditComponent implements OnChanges, OnInit, OnDestroy {
         breeder: this.FormBreeder,
         owner: this.FormOwner,
         profile: this.FormProfile,
+        sireProfile: this.FormSireProfile,
+        damProfile: this.FormDamProfile,
+        featured: this.form.get('FormFeatured')?.value === true,
         registration: [],
         filter: [],
         info: [],
@@ -627,6 +645,9 @@ export class HorseEditComponent implements OnChanges, OnInit, OnDestroy {
         this.horse.sold = false;
       }
 
+      // price tier shown on the Sales page (0 = price on request)
+      this.horse.priceTier = this.FormPriceTier ? Number(this.FormPriceTier) : 0;
+
       // progeny
       this.horse.progeny = this.FormProgeny ? this.FormProgeny : [];
       
@@ -678,13 +699,4 @@ export class HorseEditComponent implements OnChanges, OnInit, OnDestroy {
     }
   }
 
-  public RemoveProgeny(id?: string) {
-    if (!id) return;
-    const list = this.FormProgeny ? [...this.FormProgeny] : [];
-    const idx = list.indexOf(id);
-    if (idx >= 0) {
-      list.splice(idx, 1);
-      this.form.patchValue({ FormProgeny: list });
-    }
-  }
 }

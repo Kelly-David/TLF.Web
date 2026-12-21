@@ -1,10 +1,10 @@
 <ng-container *ngIf="horse$ | async as horse">
 
   <ng-container *ngIf="!splitview">
-    <div class="card horse-card" [routerLink]="['/horse', nameAsRoute(horse.name)]">
+    <a class="card horse-card" [routerLink]="['/horse', nameAsRoute(horse.name)]" [attr.aria-label]="horse.name">
       <div class="card-body card-img-bg" [style]="viewService.GetStyleForImageAsBackground(horse.profile)">
       </div>
-      <div class="card-body">
+      <div class="card-body" *ngIf="!imageOnly">
         <small>{{horse.gender | titlecase}}</small>
         <h5>{{horse.name}}</h5>
         <ng-container *ngIf="!limitview">
@@ -22,7 +22,7 @@
           </div>
         </ng-container>
       </div>
-    </div>
+    </a>
   </ng-container>
   <ng-container *ngIf="splitview">
     <div class="container pb-3 split-card">

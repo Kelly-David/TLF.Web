@@ -1,8 +1,4 @@
-<ng-container *ngIf="loaded">
-    <ng-container *ngFor="let horse of horses">
-        <div class="accolade-horse">
-            <app-horse-link [horseId]="horse" [imageCard]="false"></app-horse-link>
-        </div>
-    </ng-container>
-</ng-container>
-
+<div class="family-list" *ngIf="loaded">
+  <app-horse-link *ngFor="let horse of horses" [horseId]="horse" [imageCard]="false" [listItem]="true"></app-horse-link>
+</div>
+<p *ngIf="loaded && !horses.length">No other family members to display.</p>

@@ -1,4 +1,12 @@
-<img *ngIf="imageUrl != ''" [src]="imageUrl" class="img-fluid mb-2" (click)="edit = !edit">
-<div *ngIf="edit || imageUrl == ''" class="d-flex justify-content-end pb-2">
-    <input class="form-control" type="file" (change)="Upload($event)">
+<div class="image-uploader">
+  <label class="form-label" [for]="inputId">{{label}}</label>
+  <img *ngIf="imageUrl" [src]="imageUrl" [alt]="label" class="upload-preview mb-2">
+  <div class="d-flex gap-2 mb-2" *ngIf="imageUrl">
+    <button type="button" class="btn btn-sm btn-outline-secondary" (click)="edit = !edit" [disabled]="uploading">Change photo</button>
+    <button *ngIf="allowRemove" type="button" class="btn btn-sm btn-outline-danger" (click)="Remove()" [disabled]="uploading">Remove photo</button>
+  </div>
+  <input *ngIf="edit || !imageUrl" [id]="inputId" class="form-control" type="file" accept="image/jpeg,image/png,image/webp,image/gif"
+    (change)="Upload($event)" [disabled]="uploading" [attr.aria-describedby]="error ? inputId + '-error' : null">
+  <p *ngIf="uploading" class="form-text" role="status">Uploading photo…</p>
+  <p *ngIf="error" [id]="inputId + '-error'" class="text-danger small mt-2" role="alert">{{error}}</p>
 </div>

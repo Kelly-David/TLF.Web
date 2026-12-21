@@ -3,6 +3,7 @@ import { CommonModule } from '@angular/common';
 import { SharedModule } from '../shared/shared.module';
 import { IndexComponent } from './index/index.component';
 import { AppRoutingModule } from '../app-routing.module';
+import { HorseModule } from '../horse/horse.module';
 import { FeaturedComponent } from './featured/featured.component';
 
 
@@ -14,7 +15,8 @@ import { FeaturedComponent } from './featured/featured.component';
   ],
   imports: [
     CommonModule,
-    SharedModule
+    SharedModule,
+    HorseModule
   ],
   exports: []
 })

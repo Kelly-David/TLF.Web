@@ -1,12 +1,8 @@
-<nav class="subnav navbar navbar-expand-lg navbar-dark">
-    <div class="container"> 
-      <a class="navbar-brand">{{title | titlecase}}</a>
-      <div class="navbar-expand" id="navbarNav">
-        <ul class="navbar-nav">
-          <li *ngFor="let key of routesToShow" class="nav-item" [ngClass]="routes.get(key) === true ? 'active' : ''">
-            <a class="nav-link" [routerLink]="['/'+ key]" mdbWavesEffect>{{links.get(key) | titlecase}}</a>
-          </li>
-        </ul>
-      </div>
-    </div>
-  </nav>
+<nav class="container collection-toolbar" aria-label="Section navigation">
+  <h2>{{title}}</h2>
+  <div class="collection-options" *ngIf="routesToShow?.length">
+    <a *ngFor="let key of routesToShow" class="collection-option"
+      [class.selected]="activeLink === key" [attr.aria-current]="activeLink === key ? 'page' : null"
+      [routerLink]="['/' + key]">{{links.get(key) | titlecase}}</a>
+  </div>
+</nav>

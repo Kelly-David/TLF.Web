@@ -3,96 +3,77 @@
 <div class="container">
 
     <ng-template [ngIf]="activeLink === 'contact'" [ngIfElse]="links">
-        <div class="d-flex justify-content-between">
-            <h3>Contact Us</h3>
-        </div>
-        <div class="line-nospacing"></div>
-        <p>
-            Turra Lodge Farm, Ballickmoyler, Carlow, R93 X7Y5, Ireland. <br>
-            <small><i>Visitors by appointment only.</i></small>
-        </p>
-
-        <p><strong>Email: </strong><a href="mailto:info@turralodgefarm.com">info@turralodgefarm.com</a></p>
-
-        <div class="row">
-            <div class="col">
-
-                <h6>Horse Enquiries</h6>
-                <p><strong>Phone: </strong>+353(0)86 249 7348</p>
-
-                <h6>General Enquiries</h6>
-                <p><strong>Phone: </strong>+353(0)87 686 5388 | +353(0)87 963 0097</p>
-            </div>
+        <div class="contact-grid">
+            <section class="contact-section" aria-labelledby="visit-heading">
+                <header class="contact-heading">
+                    <span class="contact-icon" aria-hidden="true"><i class="fas fa-map-marker-alt"></i></span>
+                    <div><h2 id="visit-heading">Visit the Farm</h2><p>Ballickmoyler, Carlow</p></div>
+                </header>
+                <address>Turra Lodge Farm<br>Ballickmoyler, Carlow<br>R93 X7Y5, Ireland</address>
+                <p class="appointment-note"><i class="far fa-calendar-alt" aria-hidden="true"></i> Visitors by appointment only.</p>
+            </section>
+            <section class="contact-section" aria-labelledby="email-heading">
+                <header class="contact-heading">
+                    <span class="contact-icon" aria-hidden="true"><i class="far fa-envelope"></i></span>
+                    <div><h2 id="email-heading">Email Us</h2><p>Send us your enquiry</p></div>
+                </header>
+                <a class="contact-value" href="mailto:info@turralodgefarm.com">info@turralodgefarm.com</a>
+            </section>
+            <section class="contact-section" aria-labelledby="horse-enquiries-heading">
+                <header class="contact-heading">
+                    <span class="contact-icon" aria-hidden="true"><i class="fas fa-horse"></i></span>
+                    <div><h2 id="horse-enquiries-heading">Horse Enquiries</h2><p>Speak to us about our horses</p></div>
+                </header>
+                <a class="contact-value" href="tel:+353862497348">+353 (0)86 249 7348</a>
+            </section>
+            <section class="contact-section" aria-labelledby="general-enquiries-heading">
+                <header class="contact-heading">
+                    <span class="contact-icon" aria-hidden="true"><i class="fas fa-phone-alt"></i></span>
+                    <div><h2 id="general-enquiries-heading">General Enquiries</h2><p>For all other questions</p></div>
+                </header>
+                <a class="contact-value" href="tel:+353876865388">+353 (0)87 686 5388</a>
+                <a class="contact-value" href="tel:+353879630097">+353 (0)87 963 0097</a>
+            </section>
         </div>
     </ng-template>
 
     <ng-template #links>
-        <div class="d-flex justify-content-between">
-            <h3>Links</h3>
-        </div>
-        <div class="line-nospacing"></div>
-
-        <p>American Miniature Horse and American Shetland Pony Breeders & Trainers</p>
-
-        <form class="mb-3">
-
-            <div class="row">
-                <div class="col">
-                    <div class="input-group mb-3">
-                        <span class="input-group-text" id="searchInput">Search</span>
-                        <input type="text" class="form-control" [(ngModel)]="searchTerm" name="nameFilter"
-                            aria-describedby="searchInput">
-                    </div>
+        <section class="contact-section links-filters" aria-labelledby="directory-search-heading">
+            <header class="contact-heading">
+                <span class="contact-icon" aria-hidden="true"><i class="fas fa-search"></i></span>
+                <div><h2 id="directory-search-heading">Find a Breeder or Trainer</h2><p>Browse by name or country</p></div>
+            </header>
+            <div class="directory-fields">
+                <div>
+                    <label for="directory-search">Search</label>
+                    <input id="directory-search" type="search" class="form-control" [(ngModel)]="searchTerm" placeholder="Breeder or trainer name">
                 </div>
-                <div class="col">
-                    <div class="input-group mb-3">
-                        <span class="input-group-text" id="countrySelect">Country</span>
-                        <select class="form-control form-select" [(ngModel)]="selectedCountry" name="countrySelect"
-                            aria-describedby="countrySelect">
-                            <option value="">Any</option>
-                            <option *ngFor="let country of linkByCountry" value="{{country.country}}">
-                                {{country.country}}
-                            </option>
-                        </select>
-                    </div>
+                <div>
+                    <label for="directory-country">Country</label>
+                    <select id="directory-country" class="form-select" [(ngModel)]="selectedCountry">
+                        <option value="">All countries</option>
+                        <option *ngFor="let country of linkByCountry" [value]="country.country">{{country.country}}</option>
+                    </select>
                 </div>
             </div>
-
-        </form>
-
-        <!-- <div class="row">
-            <div class="col-lg-4 mb-3"
-                *ngFor="let link of linksList | collectionFilter: searchTerm : 'description' | collectionFilter: selectedCountry : 'location'">
-                <a [href]="link.url" target="_blank">
-                    <div class="card">
-                        <div class="card-body">
-                            <h6 class="card-title">{{link.description}}</h6>
-                            <p class="card-subtitle mb-2 text-muted">{{link.location | uppercase}} 
-                            </p>
-                        </div>
-                    </div>
-                </a>
-            </div>
-        </div> -->
-
-
-        <div class="row">
-            <div class="col-12 mb-3" *ngFor="let country of linkByCountry | collectionFilter: selectedCountry : 'country'">
-                <div class="card">
-                    <div class="card-body">
-                        <h6>{{country.country | uppercase}}</h6>
-                        <div class="row">
-                            <div class="col-lg-4"
-                                *ngFor="let link of country.links | collectionFilter: searchTerm : 'description'">
-                                <a [href]="link.url" target="_blank">
-                                    {{link.description | uppercase}}
-                                </a>
-                            </div>
-                        </div>
-                    </div>
-                </div>
-
-            </div>
+        </section>
+        <div class="directory-results" *ngIf="filteredLinkGroups as groups">
+            <section class="contact-section" *ngFor="let country of groups; trackBy: trackCountry">
+                <header class="contact-heading">
+                    <span class="contact-icon" aria-hidden="true"><i class="fas fa-globe-europe"></i></span>
+                    <div><h2>{{country.country}}</h2><p>{{country.links.length}} {{country.links.length === 1 ? 'listing' : 'listings'}}</p></div>
+                </header>
+                <ul class="directory-links">
+                    <li *ngFor="let link of country.links">
+                        <a [href]="link.url" target="_blank" rel="noopener noreferrer">
+                            <span>{{link.description}}</span>
+                            <i class="fas fa-external-link-alt" aria-hidden="true"></i>
+                            <span class="visually-hidden"> (opens in a new tab)</span>
+                        </a>
+                    </li>
+                </ul>
+            </section>
+            <p class="directory-empty" *ngIf="linkByCountry && groups.length === 0" role="status">No links match your search. Try another name or country.</p>
         </div>
     </ng-template>
 </div>

@@ -4,6 +4,7 @@ import { SharedModule } from '../shared/shared.module';
 import { DashboardComponent } from './dashboard/dashboard.component';
 import { HorseListComponent } from './horse-list/horse-list.component';
 import { HorseEditComponent } from './horse-edit/horse-edit.component';
+import { HorseFamilyEditorComponent } from './horse-family-editor/horse-family-editor.component';
 import { NgSelectModule } from '@ng-select/ng-select';
 
 @NgModule({
@@ -11,7 +12,8 @@ import { NgSelectModule } from '@ng-select/ng-select';
   
     DashboardComponent,
        HorseListComponent,
-       HorseEditComponent
+       HorseEditComponent,
+       HorseFamilyEditorComponent
   ],
   imports: [
     CommonModule,

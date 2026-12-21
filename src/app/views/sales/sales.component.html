@@ -3,37 +3,67 @@
 <div class="container">
 
     <ng-template [ngIf]="activeLink === 'sales'" [ngIfElse]="sold">
-        <div class="d-flex justify-content-between">
-            <h3>Current Opportunities</h3>
-            <small class="align-self-center"><i>Updated: {{updatedDate | date}}</i></small>
-        </div>
-        <div class="line-nospacing"></div>
-        <p>
+        <section class="page-intro">
+      <div class="page-intro-copy">
+<p>
             Creating beautiful show horses has been a primary focus of the TLF program for over a decade. We can proudly say that some very successful show horses in Europe can claim a TLF origin. Occasionally we do offer some
             horses for sale. As we continue to breed toward the next generation unfortunately we cannot keep them all. From
             time to time a broodmare, stallion or young colt/gelding will come up for sale. Please contact us with any
-            questions, we are happy to help you learn about the American mininature horse.
+            questions, we are happy to help you learn about the American miniature horse.
         </p>
 
         <p>If you would like information on any of our horses please <strong><a class="teal-text"
                     [routerLink]="['/contact']">contact us.</a></strong>
         </p>
+      </div>
+      <small class="page-intro-meta sales-updated">Last updated: {{updatedDate | date}}</small>
+    </section>
     </ng-template>
 
     <ng-template #sold>
-        <h3>Recent Sales</h3>
-        <div class="line-nospacing"></div>
-        <p>Congratulations to each and every owner of a TLF-bred horse around the world. We look forward to sharing in
+        <section class="page-intro">
+      <div class="page-intro-copy">
+<p>Congratulations to each and every owner of a TLF-bred horse around the world. We look forward to sharing in
             your success for many years to come.
         </p>
+      </div>
+    </section>
     </ng-template>
 
-    <div class="row">
-        <div class="col-xs-12 col-sm-6 col-lg-4" *ngFor="let horse of horses$ | async | collectionFilter: (activeLink === 'sales' ? false : true) : 'sold'">
+    <ng-container *ngIf="activeLink === 'sales'; else soldGrid">
+        <ng-container *ngIf="horses$ | async | collectionFilter: false : 'sold' as forSale">
+            <div class="row g-4 mb-4" *ngIf="forSale.length > 0; else noneForSale">
+                <div class="col-12 col-sm-6 col-lg-4" *ngFor="let horse of forSale">
+                    <article class="sale-card">
+                        <a class="sale-photo" [routerLink]="['/horse', nameAsRoute(horse.name)]" tabindex="-1" aria-hidden="true">
+                            <img *ngIf="horse.profile" [src]="horse.profile" [alt]="horse.name" loading="lazy">
+                        </a>
+                        <div class="sale-body">
+                            <h2 class="sale-name"><a [routerLink]="['/horse', nameAsRoute(horse.name)]">{{horse.name}}</a></h2>
+                            <p class="sale-details">
+                                {{horse.gender | titlecase}}<ng-container *ngIf="horse.year"> &middot; Foaled {{horse.year}}</ng-container><ng-container *ngIf="horse.height"> &middot; {{horse.height}} in</ng-container><ng-container *ngIf="horse.color"> &middot; {{horse.color | titlecase}}</ng-container>
+                            </p>
+                            <p class="sale-parentage" *ngIf="horse.sire || horse.dam">{{horse.sire}} &times; {{horse.dam}}</p>
+                            <p class="sale-price"><span class="sale-price-label">Price guide</span><span class="price-text">{{priceGuide(horse)}}</span></p>
+                        </div>
+                    </article>
+                </div>
+            </div>
+            <p class="sale-price-note" *ngIf="forSale.length > 0">Price guides are approximate. Please get in touch for the exact price of any horse.</p>
+        </ng-container>
+        <ng-template #noneForSale>
+            <p class="sale-empty">We have no horses for sale right now. <a [href]="enquiryHref(null)">Email us</a> to hear about upcoming horses.</p>
+        </ng-template>
+    </ng-container>
 
-            <app-horse-card [horseId]="horse.id" [limitview]="true" [showOwner]="true"></app-horse-card>
+    <ng-template #soldGrid>
+        <div class="row g-4 mb-4">
+            <div class="col-12 col-sm-6 col-lg-4" *ngFor="let horse of horses$ | async | collectionFilter: true : 'sold'">
 
+                <app-horse-link [horseId]="horse.id"></app-horse-link>
+
+            </div>
         </div>
-    </div>
+    </ng-template>
 
 </div>

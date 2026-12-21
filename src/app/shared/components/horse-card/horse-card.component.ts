@@ -15,6 +15,7 @@ export class HorseCardComponent implements OnChanges {
   @Input() limitview = false as boolean;
   @Input() splitview = false as boolean;
   @Input() showOwner = false as boolean;
+  @Input() imageOnly = false;
 
   public horse$!: Observable<any>;
 

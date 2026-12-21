@@ -1,6 +1,5 @@
-import { Component, Input, OnInit, OnDestroy } from '@angular/core';
-import { Subject } from 'rxjs';
-import { takeUntil, filter } from 'rxjs/operators';
+import { Component, Input, OnChanges, OnDestroy } from '@angular/core';
+import { combineLatest, Subscription } from 'rxjs';
 import { HorseService } from '../../shared/services/horse.service';
 
 @Component({
@@ -8,46 +7,29 @@ import { HorseService } from '../../shared/services/horse.service';
   templateUrl: './horse-groups.component.html',
   styleUrls: ['./horse-groups.component.scss']
 })
-export class HorseGroupsComponent implements OnInit {
-
-  @Input() familyList!: [];
-
-  public horses!: Array<string>;
+export class HorseGroupsComponent implements OnChanges, OnDestroy {
+  @Input() familyList: string[] = [];
+  @Input() horseId = '';
+  public horses: string[] = [];
   public loaded = false;
-  private subscription = new Subject();
+  private subscription?: Subscription;
 
-  constructor(
-    private horseService: HorseService
-  ) { }
+  constructor(private horseService: HorseService) { }
 
-  ngOnInit(): void {
-    this.loadData();
-  }
-
-  private loadData() {
-    if (Array.isArray(this.familyList) && this.familyList.length > 0) {
-      this.horses = [];
-      let processed = 0;
-      this.familyList.forEach(id => {
-        this.horseService.V1GetHorseFamilyGroupById(id).pipe(
-          takeUntil(this.subscription),
-          filter(data => !!data))
-          .subscribe(data => {
-            this.horses.push(...(data as any).members);
-            processed++;
-            if (processed === this.familyList.length) {
-              this.dataLoaded();
-            }
-          });
+  ngOnChanges(): void {
+    this.subscription?.unsubscribe();
+    this.horses = [];
+    this.loaded = false;
+    const ids = Array.from(new Set(this.familyList || []));
+    if (!ids.length) { this.loaded = true; return; }
+    this.subscription = combineLatest(ids.map(id => this.horseService.V1GetHorseFamilyGroupById(id)))
+      .subscribe(families => {
+        this.horses = Array.from(new Set<string>(families.reduce((members, family) =>
+          members.concat(Array.isArray(family?.members) ? family.members : []), [])))
+          .filter(id => !!id && id !== this.horseId);
+        this.loaded = true;
       });
-    }
   }
 
-  public dataLoaded() {
-    this.horses = Array.from(new Set(this.horses));
-    this.loaded = true;
-    this.subscription.next();
-    this.subscription.complete();
-  }
-
+  ngOnDestroy(): void { this.subscription?.unsubscribe(); }
 }

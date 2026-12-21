@@ -1,0 +1,10 @@
+.parents-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 1rem; }
+.parent-card { overflow: hidden; border: 1px solid var(--theme-border); border-radius: 4px; background: var(--theme-background); }
+.parent-photo { display: block; width: 100%; aspect-ratio: 5 / 4; object-fit: cover; }
+.parent-placeholder { display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 0.75rem; background: var(--theme-highlight); color: var(--theme-muted); font-size: 0.8rem; }
+.parent-placeholder i { color: var(--theme-secondary); font-size: 2rem; }
+.parent-caption { border-top: 2px solid var(--theme-secondary); padding: 1rem; text-align: center; }
+.parent-role { display: block; color: var(--theme-primary); font-size: 0.65rem; letter-spacing: 0.08em; text-transform: uppercase; margin-bottom: 0.4rem; }
+.parent-caption h3 { color: var(--theme-primary); font-family: "IM Fell French Canon SC", serif; font-size: 1.3rem; line-height: 1.3; margin: 0 0 0.5rem; overflow-wrap: anywhere; }
+.parent-lineage { color: var(--theme-muted); font-size: 0.8rem; line-height: 1.7; margin: 0; overflow-wrap: anywhere; }
+@media (max-width: 575.98px) { .parents-grid { grid-template-columns: 1fr; } }

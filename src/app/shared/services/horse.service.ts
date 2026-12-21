@@ -1,10 +1,11 @@
+import { trackPrerenderRead } from './prerender-readiness';
 import { Injectable } from '@angular/core';
 import { OrderByDirection } from 'firebase/firestore';
 import { Observable } from 'rxjs';
 import { Strings } from '../strings';
 import { FirestoreService } from './firestore.service';
 import { take } from 'rxjs/operators';
-import { V1Horse } from '../models/v1.model';
+import { V1Horse, V1HorseFamily } from '../models/v1.model';
 import { map } from 'rxjs/operators';
 
 @Injectable({
@@ -16,9 +17,15 @@ export class HorseService {
     private firestore: FirestoreService
   ) { }
 
-  public GetFeaturedHorses(limit = 6): Observable<any> {
-
-    return this.firestore.col$(Strings.V1featuredHorsesCollection, ref => ref.orderBy('order').limit(limit));
+  public GetFeaturedHorses(limit = 9): Observable<V1Horse[]> {
+    // Sort the small featured selection locally to avoid requiring a composite index.
+    return trackPrerenderRead(this.firestore.col<V1Horse>(Strings.V1horseCollection,
+      ref => ref.where('featured', '==', true))
+      .valueChanges({ idField: 'id' }), 'featured horses').pipe(
+        map(horses => horses
+          .sort((a, b) => (a.name || '').localeCompare(b.name || ''))
+          .slice(0, limit))
+      );
   }
 
   public V1GetHorseById(horseId: string): Observable<any> {
@@ -49,7 +56,7 @@ export class HorseService {
 
     // valueChanges() doesn't include document IDs; use snapshotChanges() and map id into each doc
     const collection = this.firestore.col(`${Strings.V1fileCollection}/${horseId}/images`);
-    return (collection as any).snapshotChanges().pipe(
+    return trackPrerenderRead<any[]>((collection as any).snapshotChanges(), `images/${horseId}`).pipe(
       map((actions: any[]) => actions.map(a => ({ id: a.payload.doc.id, ...(a.payload.doc.data() as any) })))
     ) as Observable<any[]>;
   }
@@ -116,8 +123,26 @@ export class HorseService {
     return this.firestore.col$(Strings.V1salesCollection);
   }
 
-  public V1GetFamilyCollection() {
-    return this.firestore.col$(`family`);
+  public V1GetFamilyCollection(): Observable<V1HorseFamily[]> {
+    return trackPrerenderRead(this.firestore.col<V1HorseFamily>(Strings.V1groupCollection).valueChanges({ idField: 'id' }), 'families').pipe(
+      map(families => families.sort((a, b) => (a.description || '').localeCompare(b.description || '')))
+    );
+  }
+
+  public V1GetFamiliesForHorse(horseId: string): Observable<V1HorseFamily[]> {
+    return trackPrerenderRead(this.firestore.col<V1HorseFamily>(Strings.V1groupCollection,
+      ref => ref.where('members', 'array-contains', horseId)).valueChanges({ idField: 'id' }), `families/${horseId}`);
+  }
+
+  public async V1SaveFamily(id: string | null, description: string, members: string[]): Promise<string> {
+    const name = description.trim();
+    const memberIds = Array.from(new Set(members.filter(Boolean)));
+    if (!name || !memberIds.length) throw new Error('A family needs a name and at least one horse.');
+    const familyId = id || this.UniqueId();
+    await this.firestore.doc<V1HorseFamily>(`${Strings.V1groupCollection}/${familyId}`).set({
+      id: familyId, description: name, members: memberIds, updatedAt: this.firestore.timeStamp
+    }, { merge: true });
+    return familyId;
   }
 
   public V1GetAvailableHorses(): Observable<any[]> {

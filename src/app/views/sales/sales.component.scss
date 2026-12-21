@@ -1,0 +1,58 @@
+
+.sales-updated { margin-top: 1.25rem; font-size: 0.75rem; }
+
+/* Sale cards */
+.sale-card {
+  display: flex;
+  flex-direction: column;
+  height: 100%;
+  overflow: hidden;
+  border-radius: 4px;
+  background: var(--theme-surface);
+  color: var(--theme-text);
+  box-shadow: 0 0 0 1px var(--theme-border);
+}
+.sale-card:hover { box-shadow: 0 0 0 1px var(--theme-secondary), 0 4px 12px var(--theme-shadow); }
+.sale-photo {
+  position: relative;
+  display: block;
+  aspect-ratio: 5 / 4;
+  overflow: hidden;
+  background: var(--theme-highlight);
+  border-bottom: 2px solid var(--theme-secondary);
+}
+.sale-photo img { width: 100%; height: 100%; object-fit: cover; display: block; }
+.sale-body { display: flex; flex-direction: column; flex: 1; padding: 0.85rem 0.85rem 1rem; text-align: center; }
+/* name + details match the photo tiles on Our Horses (.photo-name / .photo-details) */
+.sale-name {
+  display: block;
+  margin: 0 0 0.3rem;
+  font-family: "IM Fell French Canon SC", serif;
+  font-size: 1.1rem;
+  font-weight: 400;
+  letter-spacing: normal;
+  line-height: 1.3;
+  overflow-wrap: break-word;
+}
+.sale-name a { color: var(--theme-primary); text-decoration: none; }
+.sale-name a:hover { text-decoration: underline; }
+.sale-details { margin: 0 0 0.2rem; color: var(--theme-muted); font-size: 0.75rem; }
+.sale-parentage { margin: 0; color: var(--theme-muted); font-size: 0.7rem; }
+.sale-price {
+  margin: 1rem 0 0;
+  padding-top: 0.85rem;
+  border-top: 1px solid var(--theme-border);
+  color: var(--theme-text);
+  font-size: 0.85rem;
+  font-weight: 500;
+}
+.sale-price-label {
+  display: block;
+  color: var(--theme-primary);
+  font-size: 0.6rem;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  margin-bottom: 0.2rem;
+}
+.sale-price-note, .sale-empty { color: var(--theme-muted); font-size: 0.8rem; margin: 0 0 2rem; }
+

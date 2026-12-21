@@ -1,0 +1,18 @@
+<div class="parents-grid">
+  <article class="parent-card" *ngFor="let parent of parents; trackBy: trackParent">
+    <img *ngIf="parent.image; else noPhoto" class="parent-photo" [src]="parent.image" [alt]="parent.name || parent.role" loading="lazy">
+    <ng-template #noPhoto>
+      <div class="parent-photo parent-placeholder">
+        <i class="fas fa-horse" aria-hidden="true"></i>
+        <span>{{parent.role}} photo not added</span>
+      </div>
+    </ng-template>
+    <div class="parent-caption">
+      <span class="parent-role">{{parent.role}}</span>
+      <h3>{{parent.name || 'Not recorded'}}</h3>
+      <p class="parent-lineage" *ngIf="parent.sire || parent.dam">
+        {{parent.sire || 'Sire not recorded'}} <span aria-label="and">&times;</span> {{parent.dam || 'Dam not recorded'}}
+      </p>
+    </div>
+  </article>
+</div>

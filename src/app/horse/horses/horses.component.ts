@@ -1,4 +1,4 @@
-import { Component, OnInit } from '@angular/core';
+import { Component, Input, OnInit } from '@angular/core';
 import { ActivatedRoute, Router } from '@angular/router';
 import { Meta, Title } from '@angular/platform-browser';
 import { ViewService } from 'src/app/shared/services/view.service';
@@ -10,6 +10,16 @@ import { Strings } from 'src/app/shared/strings';
 	styleUrls: ['./horses.component.scss']
 })
 export class HorsesComponent implements OnInit {
+
+  @Input() embedded = false;
+
+  public readonly filters = [
+    { value: 'breeding', label: 'Breeding' },
+    { value: 'stallion', label: 'Stallions & Colts' },
+    { value: 'mare', label: 'Mares & Fillies' },
+    { value: 'foal', label: 'Foals' },
+    { value: 'reference', label: 'Reference' }
+  ];
 
  	public filter = 'breeding' as string;
  	public title = 'Our Horses' as string;
@@ -25,6 +35,8 @@ export class HorsesComponent implements OnInit {
 		private router: Router) { }
 
 	ngOnInit(): void {
+		// Embedded collections keep the home page metadata and start on Breeding.
+		if (this.embedded) return;
 
 		// If navigation requested a reset (via query param or history state), clear the stored filter
 		const qp = this.route.snapshot.queryParams || {};
@@ -54,7 +66,9 @@ export class HorsesComponent implements OnInit {
 
 	public filterHorseList(param: string) {
  		this.filter = param;
- 		try { this.saveFilter(param); } catch (err) { console.debug('Could not save filter', err); }
+		if (!this.embedded) {
+			try { this.saveFilter(param); } catch (err) { console.debug('Could not save filter', err); }
+		}
  	}
 
 	/**

@@ -6,24 +6,15 @@
   
   <ng-container *ngIf="horses$ | async; let horses; else loading">
 
-    <div class="row">
-      <div class="col-xs-12 col-sm-6 col-lg-4" *ngFor="let horse of horses">
+    <div class="row g-4 mb-4">
+      <div class="col-12 col-sm-6 col-lg-4" *ngFor="let horse of horses">
 
-        <app-horse-card [horseId]="horse.id" [limitview]="true"></app-horse-card>
+        <app-horse-link [horseId]="horse.id"></app-horse-link>
 
       </div>
     </div>
 
   </ng-container>
   
-  <ng-template #loading>
-
-      <section>
-        <div class="d-flex justify-content-center m-3">
-          <div class="spinner-grow text-info" role="status">
-            <span class="visually-hidden">Loading...</span>
-          </div>
-          </div>
-      </section>
-      
-  </ng-template>
+  <!-- The site-wide trotting horse loader covers this wait. -->
+  <ng-template #loading></ng-template>

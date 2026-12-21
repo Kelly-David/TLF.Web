@@ -1,0 +1,31 @@
+<section class="family-editor" aria-labelledby="family-editor-heading">
+  <header class="family-editor-heading">
+    <h3 id="family-editor-heading">Manage Horse Families</h3>
+    <button type="button" class="btn btn-sm btn-outline-secondary" (click)="newFamily()" [disabled]="saving">New family</button>
+  </header>
+  <p>Families have one shared list of members. Add a horse here and the family appears on every member’s page automatically.</p>
+  <label for="family-picker" class="form-label">Edit an existing family</label>
+  <ng-select [items]="families" bindLabel="description" bindValue="id" [formControl]="selection"
+    labelForId="family-picker" placeholder="Choose a family, or create one below"
+    (change)="editFamily($event)" [readonly]="saving">
+  </ng-select>
+  <div [formGroup]="form" class="family-fields">
+    <label for="family-name" class="form-label">Family name</label>
+    <input id="family-name" class="form-control" formControlName="description" maxlength="120" placeholder="For example, the Affair family">
+    <label for="family-members" class="form-label mt-3">Family members</label>
+    <ng-select [items]="horses" bindLabel="Name" bindValue="Id" formControlName="members"
+      labelForId="family-members" [multiple]="true" [closeOnSelect]="false" [hideSelected]="true"
+      [clearSearchOnAdd]="true" [clearable]="false" [clearOnBackspace]="false" [virtualScroll]="true"
+      placeholder="Search and add horses">
+    </ng-select>
+  </div>
+  <div class="family-actions">
+    <button type="button" class="btn btn-sm btn-outline-secondary" (click)="addCurrentHorse()"
+      [disabled]="saving || !currentHorseAvailable || currentHorseIncluded">{{currentHorseIncluded ? 'This horse is a member' : 'Add this horse'}}</button>
+    <button type="button" class="btn btn-form" (click)="save()" [disabled]="saving || form.invalid">{{saving ? 'Saving…' : 'Save family'}}</button>
+  </div>
+  <p class="form-text">Use × to remove a member. Save family applies these changes separately from the horse’s Save button.</p>
+  <p *ngIf="!currentHorseAvailable" class="form-text">Save a new horse first before adding it to a family.</p>
+  <p *ngIf="message" class="text-success" role="status">{{message}}</p>
+  <p *ngIf="error" class="text-danger" role="alert">{{error}}</p>
+</section>

@@ -82,6 +82,27 @@ export class SalesComponent implements OnInit {
     return route;
   }
 
+  public priceTiers = Strings.salesPriceTiers;
+  public tierSlots = [1, 2, 3, 4];
+
+  public priceTier(horse: any): number {
+    const tier = Number(horse?.priceTier);
+    return tier >= 1 && tier <= 4 ? tier : 0;
+  }
+
+  public priceGuide(horse: any): string {
+    const tier = this.priceTier(horse);
+    return tier ? Strings.salesPriceTiers[tier - 1].label : Strings.salesPriceOnRequest;
+  }
+
+  public enquiryHref(horse: any): string {
+    const subject = horse?.name ? `Enquiry about ${horse.name}` : 'Sales enquiry';
+    const body = horse?.name
+      ? `Hello,\n\nI'm interested in ${horse.name}. Could you tell me more?\n\nMy name:\nWhere I'm based:\nPhone (optional):\n`
+      : `Hello,\n\nI'm interested in buying an American Miniature Horse.\n\nMy name:\nWhere I'm based:\nPhone (optional):\n`;
+    return `mailto:${Strings.salesEmail}?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(body)}`;
+  }
+
   public getStyleForImageAsBackground(content: any) {
 
     return this.viewService.GetStyleForImageAsBackground(content)

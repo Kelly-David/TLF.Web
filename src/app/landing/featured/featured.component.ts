@@ -15,7 +15,7 @@ export class FeaturedComponent implements OnInit {
 
   ngOnInit() {
 
-    this.horses$ = this.horseService.GetFeaturedHorses(6);
+    this.horses$ = this.horseService.GetFeaturedHorses(9);
   }
 
 }

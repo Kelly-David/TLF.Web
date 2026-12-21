@@ -1,32 +1,23 @@
 <div class="container">
-  <div class="row d-flex justify-content-center">
+  <div class="row g-4 mb-4 d-flex justify-content-center">
 
     <p class="text-center" *ngIf="(horses$ | async)?.length == 0">
       No {{term}} to display at this time...
     </p>
 
     <ng-container *ngIf="horses$ | async; let horses; else loading">
-      <div class="col-xs-12 col-sm-6 col-lg-4" *ngFor="let horse of horses">
+      <div class="col-12 col-sm-6 col-lg-4" *ngFor="let horse of horses">
 
-        <app-horse-card [horseId]=horse.id></app-horse-card>
+        <app-horse-link [horseId]="horse.id"></app-horse-link>
 
       </div>
     </ng-container>
 
 
-    <ng-template #loading>
-      <section class="text-center">
-        <div class="spinner-border text-info" role="status">
-          <span class="visually-hidden">Loading...</span>
-        </div>
-      </section>
-    </ng-template>
+    <!-- The site-wide trotting horse loader covers this wait. -->
+  <ng-template #loading></ng-template>
   </div>
 
-  <div class="d-grid" *ngIf="term === 'foal'">
-    <button class="btn block bg-color-dark" type="button" [routerLink]="['/breeding/expected-foals']">
-      View our expected foals
-    </button>
-  </div>
+
 
 </div>

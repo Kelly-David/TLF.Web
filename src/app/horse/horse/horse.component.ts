@@ -1,10 +1,11 @@
 import { Component, Input, OnChanges, OnInit, OnDestroy } from '@angular/core';
 import { DomSanitizer } from '@angular/platform-browser';
-import { Observable, Subscription } from 'rxjs';
-import { take } from 'rxjs/operators';
+import { combineLatest, forkJoin, Observable, of, Subscription } from 'rxjs';
+import { catchError, distinctUntilChanged, map, switchMap, take } from 'rxjs/operators';
 import { HorseService } from 'src/app/shared/services/horse.service';
 import { Image } from '../../shared/models/web.models';
 import { ViewService } from '../../shared/services/view.service';
+import { Strings } from 'src/app/shared/strings';
 
 @Component({
   selector: 'app-horse',
@@ -16,9 +17,14 @@ export class HorseComponent implements OnChanges, OnDestroy {
   @Input() horseID = '' as string;
 
   public horse$!: Observable<any>;
+  public familyIds$!: Observable<string[]>;
+  /** Site routes for the sire and dam, when those horses have their own page. */
+  public parentRoutes$!: Observable<{ sire?: string; dam?: string }>;
 
   private images!: Subscription;
 
+  public progenyLoading = false;
+  public sortedProgeny: Array<{ id: string; name?: string; year?: number }> = [];
   public contentReady = false;
   public contentImages!: Image[];
 
@@ -36,9 +42,34 @@ export class HorseComponent implements OnChanges, OnDestroy {
     private horseService: HorseService,
   ) { }
 
+  // Horse pages live at /horse/<name-with-hyphens>; a route document exists only for horses on the site.
+  private parentRoute(name: string): Observable<string | undefined> {
+    const slug = name.trim().split(/\s+/).join('-').toLowerCase();
+    if (!slug || /[\/?#%]/.test(slug)) return of(undefined);
+    return this.horseService.V1GetHorseIdByRoute(slug).pipe(
+      take(1),
+      map(route => route ? slug : undefined),
+      catchError(() => of(undefined))
+    );
+  }
+
+  public priceTiers = Strings.salesPriceTiers;
+  public tierSlots = [1, 2, 3, 4];
+
+  public priceTier(horse: any): number {
+    const tier = Number(horse?.priceTier);
+    return tier >= 1 && tier <= 4 ? tier : 0;
+  }
+
+  public priceGuide(horse: any): string {
+    const tier = this.priceTier(horse);
+    return tier ? Strings.salesPriceTiers[tier - 1].label : Strings.salesPriceOnRequest;
+  }
+
+
   ngOnDestroy(): void {
     
-    this.images.unsubscribe();
+    this.images?.unsubscribe();
     if (this.horseSub) {
       this.horseSub.unsubscribe();
     }
@@ -47,8 +78,22 @@ export class HorseComponent implements OnChanges, OnDestroy {
 
   ngOnChanges() {
     if (this.horseID !== '') {
+      this.images?.unsubscribe();
+      this.contentReady = false;
+      this.contentImages = [];
 
       this.horse$   = this.horseService.V1GetHorseById(this.horseID);
+      this.parentRoutes$ = this.horse$.pipe(
+        map(horse => [horse?.sire || '', horse?.dam || ''] as [string, string]),
+        distinctUntilChanged((a, b) => a[0] === b[0] && a[1] === b[1]),
+        switchMap(([sire, dam]) => combineLatest([this.parentRoute(sire), this.parentRoute(dam)])),
+        map(([sire, dam]) => ({ sire, dam }))
+      );
+      this.familyIds$ = combineLatest([
+        this.horse$, this.horseService.V1GetFamiliesForHorse(this.horseID)
+      ]).pipe(map(([horse, families]) => Array.from(new Set<string>([
+        ...(horse?.family || []), ...families.map(family => family.id)
+      ]))));
 
       // subscribe to horse observable to compute grouped accolades
       if (this.horseSub) {
@@ -74,43 +119,32 @@ export class HorseComponent implements OnChanges, OnDestroy {
           this.sortedAccolades = [];
         }
         
-        // load accolades for progeny (if any)
-        // clear previous subs
+        // Fetch birth years before rendering the progeny in chronological order.
         this.progenySubs.forEach(s => s.unsubscribe());
         this.progenySubs = [];
         this.progenyAccolades = [];
-        if (horse && Array.isArray(horse.progeny) && horse.progeny.length) {
-          const pending: Array<Promise<void>> = [];
-          horse.progeny.forEach((pid: string) => {
-            if (!pid) return;
-            const p = new Promise<void>((resolve) => {
-              const sub = this.horseService.V1GetHorseById(pid).pipe(take(1)).subscribe((ph: any) => {
-                if (ph) {
-                  const list = Array.isArray(ph.accolades) ? ph.accolades.slice().sort((a: any, b: any) => (b.year || 0) - (a.year || 0)) : [];
-                  // only push progeny that have at least one accolade
-                  if (list && list.length) {
-                    this.progenyAccolades.push({
-                      id: ph.id || pid,
-                      name: ph.name || pid,
-                      accolades: list,
-                      sire: ph.sire || undefined,
-                      dam: ph.dam || undefined,
-                      color: ph.color || undefined,
-                      gender: ph.gender || undefined,
-                      year: ph.year ? Number(ph.year) : undefined
-                    });
-                  }
-                }
-                resolve();
-              }, () => resolve());
-              this.progenySubs.push(sub);
+        this.sortedProgeny = [];
+        this.progenyLoading = false;
+        const ids = Array.isArray(horse?.progeny) ? horse.progeny.filter(Boolean) as string[] : [];
+        if (ids.length) {
+          this.progenyLoading = true;
+          const sub = forkJoin(ids.map(pid => this.horseService.V1GetHorseById(pid).pipe(
+            take(1),
+            map(ph => ph ? { ...ph, id: pid } : null),
+            catchError(() => of(null))
+          ))).subscribe(foals => {
+            this.progenyLoading = false;
+            const sorted = foals.filter(Boolean).sort((a, b) => {
+              const yearA = this.birthYear(a.year);
+              const yearB = this.birthYear(b.year);
+              return (yearA === yearB ? 0 : yearA - yearB) || String(a.name || '').localeCompare(String(b.name || ''));
             });
-            pending.push(p);
+            this.sortedProgeny = sorted;
+            this.progenyAccolades = sorted
+              .filter(foal => Array.isArray(foal.accolades) && foal.accolades.length)
+              .map(foal => ({ ...foal, accolades: foal.accolades.slice().sort((a: any, b: any) => (b.year || 0) - (a.year || 0)) }));
           });
-          // when all fetched, sort progeny list by name
-          Promise.all(pending).then(() => {
-            this.progenyAccolades.sort((a, b) => String(a.name).localeCompare(String(b.name)));
-          });
+          this.progenySubs.push(sub);
         }
       });
 
@@ -126,7 +160,7 @@ export class HorseComponent implements OnChanges, OnDestroy {
                 PathToFullImg: item.downloadURL, 
                 PathToThumbnail: item.downloadURL,
                 Description: "",
-                AltText: ""
+                AltText: item.altText || item.description || `Horse gallery photo ${index}`
              })
           });
 
@@ -135,4 +169,9 @@ export class HorseComponent implements OnChanges, OnDestroy {
       });
     }
   }
+  private birthYear(value: unknown): number {
+    const year = Number(value);
+    return Number.isFinite(year) && year > 0 ? year : Number.POSITIVE_INFINITY;
+  }
+
 }

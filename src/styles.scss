@@ -20,67 +20,79 @@
 /* ---------------------------------------------------
     Palette
 --------------------------------------------------- */
-#sidebarNavPalette {
-  color: #74b0b1;
-  color: #5e548e;
-  color: #5e548e;
+:root {
+  --page-heading-size: clamp(2rem, 4vw, 2.75rem);
+  --theme-primary: #5e548e;
+  --theme-secondary: #9f86c0;
+  --theme-accent: #be95c4;
+  --theme-accent-strong: #5e548e;
+  --theme-accent-light: #e0b1cb;
+  --theme-highlight: #f2ecf7;
+  --theme-background: #f7f5f9;
+  --theme-surface: #fffdfd;
+  --theme-text: #373342;
+  --theme-muted: #706879;
+  --theme-border: #e3dce9;
+  --theme-on-primary: #f5f5f5;
+  --theme-overlay: rgba(94, 84, 142, 0.65);
+  --theme-shadow: rgba(94, 84, 142, 0.12);
 }
 
 // Global Colors
 
 .drk-cy-text {
-  color: #be95c4 !important;
+  color: var(--theme-accent) !important;
 }
 .mid-cy-text {
-  color: #e0b1cb !important;
+  color: var(--theme-accent-light) !important;
 }
 .lgh-cy-text {
-  color: #00f8f8 !important;
+  color: var(--theme-highlight) !important;
 }
 
 .vdr-cy-bg {
-    background-color: #5e548e!important
+    background-color: var(--theme-primary)!important
 }
 
 .drk-cy-bg {
-    background-color: #9f86c0!important
+    background-color: var(--theme-secondary)!important
 }
 
 .mid-cy-bg {
-    background-color: #e0b1cb!important
+    background-color: var(--theme-accent-light)!important
 }
 
 .lgh-cy-bg {
-  background-color: #00f8f8 !important;
+  background-color: var(--theme-highlight) !important;
 }
 
 .drk-cy-brdr {
-    border: 1px solid #be95c442!important
+    border: 1px solid var(--theme-border)!important
 }
 
 .mid-cy-brdr {
-    border: 1px solid #e0b1cb!important
+    border: 1px solid var(--theme-accent-light)!important
 }
 
 .lgh-cy-brdr {
-  border: 1px solid #00f8f8 !important;
+  border: 1px solid var(--theme-highlight) !important;
 }
 
 .cy-gradient {
-    background: linear-gradient(40deg,#e0b1cb,#be95c4)!important
+    background: linear-gradient(40deg,var(--theme-accent-light),var(--theme-accent))!important
 }
 
 .btn-form {
   padding: 0.5em 0.7em;
-  background-color: #00575f;
-  color: whitesmoke;
+  background-color: var(--theme-primary);
+  color: var(--theme-on-primary);
   font-size: 1em;
   border-radius: 5px !important;
 }
 
 .btn-form:hover {
     color: #f5f5f5;
-    background-color: #9f86c0
+    background-color: var(--theme-secondary)
 }
 
 /* ---------------------------------------------------
@@ -99,7 +111,8 @@
 }
 
 body {
-  background: url(assets/layout/bg.jpg);
+  color: var(--theme-text);
+  background: var(--theme-background);
   background-position: 100%;
   background-repeat: no-repeat;
   background-size: auto;
@@ -131,19 +144,19 @@ h2 {
 
 h3 {
   font-family: "IM Fell French Canon SC", serif;
-  color: #5e548e;
+  color: var(--theme-primary);
   letter-spacing: 3px;
 }
 
 h4 {
   font-family: "IM Fell French Canon SC", serif;
-  color: #5e548e;
+  color: var(--theme-primary);
   letter-spacing: 1px;
 }
 
 h6 {
   letter-spacing: 1px;
-  color: #5e548e;
+  color: var(--theme-primary);
 }
 
 .container-fluid {
@@ -167,7 +180,7 @@ a:focus {
 }
 
 .bg-color-dark {
-  background-color: #5e548e;
+  background-color: var(--theme-primary);
 }
 
 .btn {
@@ -177,14 +190,14 @@ a:focus {
 .line-nospacing {
   width: 100%;
   height: 1px;
-  border-bottom: 1px dashed #ddd;
+  border-bottom: 1px solid var(--theme-border);
   margin: 1rem 0 !important;
 }
 
 .line {
   width: 100%;
   height: 1px;
-  border-bottom: 1px dashed #ddd;
+  border-bottom: 1px solid var(--theme-border);
   margin: 40px 0;
 }
 
@@ -198,42 +211,194 @@ a:focus {
     font-size: 0.8rem !important;
 
     .nav-link {
-      color: whitesmoke;
+      color: var(--theme-on-primary);
       text-transform: uppercase;
     }
 
     .nav-link:hover {
-      color: rgba(245, 245, 245, 0.562);
+      color: var(--theme-accent-light);
     }
   }
 
-  .navbar-brand {
-    button {
-      border: none;
-    }
 
-    .btn-floating {
-      box-shadow: 0 5px 11px 0 rgb(0 0 0 / 18%), 0 4px 15px 0 rgb(0 0 0 / 15%);
-      width: 38px;
-      height: 38px;
-      position: relative;
-      z-index: 1;
-      vertical-align: middle;
-      display: inline-block;
-      overflow: hidden;
-      transition: all 0.2s ease-in-out;
-      margin: 10px;
-      border-radius: 50%;
-      cursor: pointer;
-      background: linear-gradient(40deg, #e0b1cb, #be95c4) !important;
-      box-sizing: border-box;
-      text-align: center;
-    }
+}
 
-    i {
-      color: whitesmoke;
-    }
-  }
+/* ---------------------------------------------------
+    Nav: wordmark, active marker, toggler
+--------------------------------------------------- */
+.navbar .navbar-brand.nav-wordmark {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  padding: 0;
+  text-decoration: none;
+}
+.navbar .navbar-brand.nav-wordmark:focus-visible { outline: 2px solid #fff; outline-offset: 4px; }
+
+.wm-name {
+  font-family: "IM Fell French Canon SC", serif;
+  color: #fff;
+  font-size: 30px;
+  line-height: 1;
+  letter-spacing: 0.5px;
+  white-space: nowrap;
+}
+.wm-rule { width: 1px; height: 34px; background: #CDBEE3; }
+.wm-tag {
+  font-family: "Montserrat", sans-serif;
+  color: #E7DFF2;
+  font-size: 10px;
+  font-weight: 500;
+  letter-spacing: 3px;
+  line-height: 1.6;
+  text-transform: uppercase;
+  white-space: nowrap;
+}
+
+.navbar .navbar-nav .nav-link,
+.navbar .navbar-nav .nav-link.active { color: #fff; position: relative; }
+.navbar .navbar-nav .nav-link.active::after {
+  content: "";
+  position: absolute;
+  left: 8px;
+  right: 8px;
+  bottom: 2px;
+  height: 2px;
+  border-radius: 2px;
+  background: #CDBEE3;
+}
+
+.navbar .navbar-toggler,
+.navbar .navbar-toggler:focus { border: 0; box-shadow: none; }
+.navbar .navbar-toggler-icon { color: #fff; }
+
+@media (min-width: 992px) and (max-width: 1199.98px) {
+  .wm-rule, .wm-tag { display: none; }
+}
+
+@media (max-width: 991.98px) {
+  .navbar .navbar-brand.nav-wordmark { flex-direction: column; align-items: flex-start; gap: 4px; }
+  .wm-name { font-size: 24px; }
+  .wm-rule { display: none; }
+  .wm-tag { font-size: 8.5px; letter-spacing: 2.4px; }
+  .wm-tag br { display: none; }
+  .navbar .navbar-nav { margin-left: 0; padding-bottom: 0.5rem; }
+  .navbar .navbar-nav .nav-link.active::after { left: 0; right: auto; width: 48px; }
+}
+
+/* ---------------------------------------------------
+    Home
+--------------------------------------------------- */
+.mh-home { font-family: "Montserrat", sans-serif; color: #373342; font-size: 15px; }
+.mh-wrap { max-width: 1140px; margin: 0 auto; padding: 0 24px; }
+.mh-hero {
+  position: relative; overflow: hidden; height: 560px; display: flex; align-items: center; color: #fff;
+}
+.mh-hero .mh-wrap { width: 100%; position: relative; }
+/* The photo is mirrored on purpose. */
+.mh-herobg { position: absolute; inset: 0; background-size: cover; background-position: right 40%; transform: scaleX(-1); }
+.mh-heroshade { position: absolute; inset: 0; background: linear-gradient(90deg, rgba(40,34,70,.78) 0%, rgba(40,34,70,.45) 45%, rgba(40,34,70,0) 75%); }
+.mh-eyebrow { font-size: 12px; letter-spacing: 3px; text-transform: uppercase; color: #E7DFF2; margin-bottom: 14px; }
+.mh-h1 { font-family: "IM Fell French Canon SC", serif; font-weight: 400; font-size: 58px; line-height: 1.05; letter-spacing: 0; color: #fff; margin: 0 0 16px; }
+.mh-sub { font-size: 18px; font-weight: 300; max-width: 440px; margin: 0 0 28px; color: #fff; }
+.mh-btns { display: flex; gap: 14px; flex-wrap: wrap; }
+a.mh-btn { padding: 13px 26px; border-radius: 6px; font-size: 15px; text-decoration: none; border: 1.5px solid #fff; }
+a.mh-ghost, a.mh-ghost:focus { color: #fff; background: transparent; }
+a.mh-ghost:hover { color: #fff; background: rgba(255,255,255,.12); }
+a.mh-ghost:focus-visible { outline: 2px solid #fff; outline-offset: 3px; }
+.mh-body { padding-top: 48px; padding-bottom: 56px; }
+.mh-tiles { display: grid; grid-template-columns: repeat(3, 1fr); gap: 24px; margin-top: -110px; position: relative; }
+a.mh-tile, a.mh-card { display: block; background: #fff; border: 1px solid #E4DEEE; border-radius: 8px; overflow: hidden; text-decoration: none; color: inherit; box-shadow: 0 6px 18px rgba(60,50,90,.08); }
+a.mh-tile:hover, a.mh-card:hover { box-shadow: 0 10px 24px rgba(60,50,90,.16); }
+.mh-ti { height: 170px; background-size: cover; background-position: center 35%; border-bottom: 2px solid #9F86C0; }
+.mh-tt { padding: 18px 20px 20px; }
+.mh-tt h3, .mh-ct h3 { font-family: "IM Fell French Canon SC", serif; color: #5E548E; font-size: 24px; letter-spacing: 0; margin: 0 0 6px; }
+.mh-tt p, .mh-ct p { font-size: 15px; color: #706879; margin: 0 0 10px; }
+.mh-tt span { font-size: 14px; color: #5E548E; font-weight: 500; }
+.mh-sechead { display: flex; justify-content: space-between; align-items: baseline; margin: 56px 0 18px; }
+.mh-sechead h2, .mh-about h2 { font-family: "IM Fell French Canon SC", serif; color: #5E548E; font-size: 32px; letter-spacing: 0; margin: 0; }
+.mh-sechead a, .mh-about a { color: #5E548E; font-size: 15px; font-weight: 500; }
+.mh-feat { display: grid; grid-template-columns: repeat(3, 1fr); gap: 24px; }
+.mh-ci { height: 300px; background-size: cover; background-position: center 30%; border-bottom: 2px solid #9F86C0; }
+.mh-ct { padding: 16px 20px 18px; }
+.mh-ct p { margin: 0; }
+.mh-badge { display: inline-block; font-size: 11px; letter-spacing: 1.5px; text-transform: uppercase; background: #F1ECF8; color: #5E548E; padding: 4px 10px; border-radius: 20px; margin-bottom: 8px; }
+.mh-about { display: grid; grid-template-columns: 1.2fr 1fr; gap: 40px; align-items: center; margin-top: 64px; background: #fff; border: 1px solid #E4DEEE; border-top: 3px solid #9F86C0; border-radius: 8px; padding: 36px; }
+.mh-about p { font-size: 16px; line-height: 1.75; margin: 14px 0; text-align: left; }
+.mh-fig { margin: 0; }
+.mh-fig figcaption { background: #F1ECF8; border-top: 2px solid #9F86C0; text-align: center; padding: 8px; border-radius: 0 0 6px 6px; }
+.mh-fig figcaption a { color: #706879; font-size: 13px; font-weight: 400; text-decoration: none; }
+.mh-aboutimg { height: 300px; border-radius: 6px 6px 0 0; background-size: cover; background-position: center 30%; }
+
+@media (min-width: 769px) and (max-width: 991.98px) {
+  .mh-hero { height: 500px; }
+  .mh-tiles { margin-top: -80px; gap: 16px; }
+  .mh-tt { padding: 14px 16px 16px; }
+  .mh-tt h3 { font-size: 21px; }
+  .mh-feat { gap: 16px; }
+  .mh-ci { height: 220px; }
+  .mh-ct h3 { font-size: 21px; }
+}
+
+@media (max-width: 768px) {
+  .mh-hero { height: 520px; align-items: flex-end; padding-bottom: 40px; }
+  .mh-heroshade { background: linear-gradient(0deg, rgba(40,34,70,.85) 0%, rgba(40,34,70,.35) 55%, rgba(40,34,70,.1) 100%); }
+  /* Scaled up and anchored to the top so the photographer's mirrored signature (bottom right) is cropped off. */
+  .mh-herobg { background-size: auto 122%; background-position: 45% top; }
+  .mh-h1 { font-size: 40px; }
+  .mh-sub { font-size: 16px; }
+  .mh-tiles { grid-template-columns: 1fr; margin-top: 0; gap: 16px; }
+  a.mh-tile { display: grid; grid-template-columns: 110px 1fr; }
+  .mh-ti { height: auto; min-height: 120px; border-bottom: 0; border-right: 2px solid #9F86C0; }
+  .mh-tt { padding: 14px 16px; }
+  .mh-tt h3 { font-size: 21px; }
+  .mh-tt p { font-size: 14px; margin-bottom: 6px; }
+  .mh-feat { grid-template-columns: 1fr; gap: 16px; }
+  .mh-ci { height: 260px; }
+  .mh-sechead { margin-top: 40px; }
+  .mh-sechead h2, .mh-about h2 { font-size: 27px; }
+  .mh-about { grid-template-columns: 1fr; padding: 24px; gap: 20px; margin-top: 40px; }
+  .mh-aboutimg { height: 220px; }
+  .mh-fig { order: -1; }
+}
+
+/* ---------------------------------------------------
+    Horse page: top section (photo beside details)
+--------------------------------------------------- */
+.horse-introduction { margin-bottom: 2.5rem; }
+.hp-top { display: grid; grid-template-columns: minmax(0, 5fr) minmax(0, 6fr); gap: 48px; align-items: center; }
+/* Shown at its own proportions (landscape or portrait), never cropped. */
+.hp-photos .horse-portrait { display: block; width: 100%; height: auto; border-radius: 6px; border-bottom: 3px solid #9F86C0; }
+.hp-photos .horse-gallery { margin-top: 12px; }
+.horse-summary { color: #373342; font-weight: 400; }
+.horse-summary h1 { font-family: "IM Fell French Canon SC", serif; font-weight: 400; color: #5E548E; font-size: 54px; line-height: 1.05; letter-spacing: 0; margin: 0; overflow-wrap: anywhere; }
+.horse-summary .horse-subtitle { font-size: 16px; color: #706879; letter-spacing: .5px; margin: 10px 0 28px; }
+.horse-summary dl { margin: 0; }
+.horse-summary dt { font-size: 11px; letter-spacing: 2px; text-transform: uppercase; color: #9F86C0; font-weight: 600; margin: 0; }
+.horse-summary dd { margin: 0; overflow-wrap: break-word; }
+.hp-parents { border-top: 1px solid #E4DEEE; }
+.hp-parents > div { display: grid; grid-template-columns: 90px minmax(0, 1fr); align-items: baseline; gap: 12px; padding: 14px 0; border-bottom: 1px solid #E4DEEE; }
+.hp-parents dd { font-size: 18px; color: #5E548E; line-height: 1.35; }
+.hp-parents dd a, .hp-parents dd a:focus { color: #5E548E; border-bottom: 1px solid #CDBEE3; }
+.hp-parents dd a:hover { color: #3f3770; border-bottom-color: #9F86C0; }
+.horse-summary .horse-facts { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 20px; margin: 24px 0 0; }
+.horse-facts dt { margin-bottom: 6px; }
+.horse-facts dd { font-size: 16px; color: #373342; }
+.hp-chip { display: inline-block; background: #F1ECF8; color: #5E548E; border-radius: 20px; padding: 4px 12px; font-size: 13px; font-weight: 500; margin: 0 6px 6px 0; }
+.horse-summary .horse-for-sale { margin: 24px 0 0; }
+.horse-summary .horse-credits { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 20px; margin-top: 24px; padding-top: 18px; border-top: 1px solid #E4DEEE; }
+.horse-credits dt { margin-bottom: 6px; }
+.horse-credits dd { font-size: 15px; color: #373342; }
+
+@media (max-width: 991.98px) {
+  .hp-top { grid-template-columns: minmax(0, 1fr); gap: 28px; }
+}
+@media (max-width: 575.98px) {
+  .horse-summary h1 { font-size: 40px; }
+  .hp-parents > div { grid-template-columns: 64px minmax(0, 1fr); }
+  .hp-parents dd { font-size: 16px; }
+  .horse-summary .horse-facts { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .horse-facts .hp-reg { grid-column: 1 / -1; }
 }
 
 /* ---------------------------------------------------
@@ -243,7 +408,7 @@ a:focus {
   // letter-spacing: 3px;
   font-family: "Meddon", cursive;
   // font-family: 'IM Fell French Canon SC', serif;
-  color: #003d4b8c;
+  color: var(--theme-primary);
   font-size: 5em;
 }
 
@@ -252,7 +417,7 @@ a:focus {
 }
 .content-header h3 {
   font-family: "IM Fell French Canon SC", serif;
-  color: #5e548e;
+  color: var(--theme-primary);
   margin-bottom: 0;
   font-size: 3rem;
 }
@@ -268,16 +433,16 @@ a:focus {
  --------------------------------------------------- */
 
 .content-title {
-  background-color: #9f86c0;
+  background-color: var(--theme-accent-strong);
   padding: 20px 0;
-  color: whitesmoke;
+  color: var(--theme-on-primary);
   text-transform: uppercase;
 }
 
 .content-nav {
-  border-top: #74b0b1 solid 1px;
-  border-bottom: #74b0b1 solid 1px;
-  background-color: #5e548e;
+  border-top: var(--theme-secondary) solid 1px;
+  border-bottom: var(--theme-secondary) solid 1px;
+  background-color: var(--theme-primary);
   padding-top: 1rem;
 }
 
@@ -292,7 +457,7 @@ a:focus {
 
 .content-nav .list-inline li span:last-child {
   display: block;
-  color: #5e548e;
+  color: var(--theme-primary);
   font-size: 1.5em;
   line-height: 0;
   opacity: 0;
@@ -301,7 +466,7 @@ a:focus {
 
 .content-nav .list-inline li:hover span:last-child {
   display: block;
-  color: whitesmoke;
+  color: var(--theme-on-primary);
   font-size: 1.5em;
   line-height: 0;
   opacity: 1;
@@ -310,7 +475,7 @@ a:focus {
 
 .content-nav .list-inline li.active span:last-child {
   display: block;
-  color: whitesmoke;
+  color: var(--theme-on-primary);
   font-size: 1.5em;
   line-height: 0;
   opacity: 1;
@@ -328,10 +493,12 @@ a:focus {
 ------------------------------------------------------*/
 
 nav.subnav {
-  color: whitesmoke;
-  background-color: #9f86c0;
+  color: var(--theme-primary);
+  background-color: var(--theme-surface);
+  border-bottom: 1px solid var(--theme-border);
 
   .navbar-brand {
+    color: var(--theme-primary);
     font-size: 0.8rem;
     letter-spacing: 2px;
     margin-right: 2em;
@@ -347,13 +514,19 @@ nav.subnav {
     cursor: pointer;
   }
 
-  .active {
-    background-color: rgba(255, 255, 255, 0.1);
-  }
-
-  a.nav-link {
+  .navbar-nav .nav-link {
+    color: var(--theme-primary);
+    border-bottom: 2px solid transparent;
     text-transform: uppercase;
     font-size: 0.7rem;
+  }
+
+  .navbar-nav .nav-link:hover,
+  .navbar-nav .nav-link:focus-visible,
+  .navbar-nav .active .nav-link {
+    color: var(--theme-primary);
+    border-bottom-color: var(--theme-secondary);
+    background-color: var(--theme-highlight);
   }
 }
 
@@ -364,7 +537,7 @@ nav.subnav {
   margin: 3rem;
   padding: 0.5rem 2rem 0rem;
   border-radius: 0;
-  background-color: whitesmoke;
+  background-color: var(--theme-surface);
 }
 
 .text-card .card .card-body {
@@ -377,31 +550,31 @@ nav.subnav {
   font-size: 0.7rem;
   font-variant: small-caps;
   letter-spacing: 4px;
-  color: #999999;
+  color: var(--theme-muted);
 }
 
 .text-card .card .caption-text .border-atbottom {
   position: relative;
   top: 0.7rem;
-  background-color: whitesmoke;
+  background-color: var(--theme-surface);
 }
 
 .text-card .card .caption-text .border-attop {
   position: relative;
   top: -1.3rem;
-  background-color: whitesmoke;
+  background-color: var(--theme-surface);
 }
 
 .text-card .card .caption-text::before {
   content: " ";
   margin-right: 3px;
-  background-color: whitesmoke;
+  background-color: var(--theme-surface);
 }
 
 .text-card .card .caption-text::after {
   content: " ";
   margin-left: 3px;
-  background-color: whitesmoke;
+  background-color: var(--theme-surface);
 }
 
 /* ---------------------------------------------------
@@ -446,16 +619,16 @@ nav.subnav {
     letter-spacing: 4px;
     margin-bottom: 0;
     text-align: center;
-    color: #5e548e;
+    color: var(--theme-primary);
   }
 
   p {
-    color: #5e548e;
+    color: var(--theme-primary);
 
     a {
       display: inline-block;
       color: white;
-      color: #74b0b1;
+      color: var(--theme-primary);
     }
   }
 }
@@ -477,9 +650,11 @@ nav.subnav {
   margin-bottom: 2rem;
   border-radius: 0;
   text-align: center;
-  color: whitesmoke;
+  color: var(--theme-primary);
   border: none;
   box-sizing: border-box;
+  box-shadow: 0 2px 8px var(--theme-shadow);
+  transition: box-shadow 0.3s ease-in-out;
 }
 
 @media (min-width: 1200px) {
@@ -493,14 +668,19 @@ nav.subnav {
 }
 
 .horse-card .card-body {
-  background: #5e548e;
+  background: var(--theme-surface);
   padding: 10px;
 }
 
+.horse-card .card-body:not(.card-img-bg) {
+  padding: 20px 16px;
+  border-top: 2px solid var(--theme-secondary);
+}
+
 .horse-card:hover {
-  -webkit-box-shadow: 0px 0px 12px #395757d7; /* Safari 3-4, iOS 4.0.2 - 4.2, Android 2.3+ */
-  -moz-box-shadow: 0px 0px 12px #395757d7; /* Firefox 3.5 - 3.6 */
-  box-shadow: 0px 0px 12px #395757d7;
+  -webkit-box-shadow: 0px 0px 12px var(--theme-shadow); /* Safari 3-4, iOS 4.0.2 - 4.2, Android 2.3+ */
+  -moz-box-shadow: 0px 0px 12px var(--theme-shadow); /* Firefox 3.5 - 3.6 */
+  box-shadow: 0px 0px 12px var(--theme-shadow);
   cursor: pointer;
   position: relative;
   transition: 0.3s ease-in-out;
@@ -511,14 +691,18 @@ nav.subnav {
 }
 
 .horse-card small {
+  display: inline-block;
+  margin-bottom: 0.5rem;
+  color: var(--theme-muted);
   font-size: 0.6rem;
-  color: #e0b1cb;
+  letter-spacing: 1px;
+  line-height: 1.4;
   text-transform: uppercase;
 }
 
 .horse-card .horse-parentage {
   font-size: 0.6rem;
-  color: #e0b1cb;
+  color: var(--theme-muted);
   text-transform: uppercase;
 }
 .horse-card .horse-parentage::before {
@@ -531,12 +715,12 @@ nav.subnav {
 
 .horse-card .horse-divison {
   font-size: 0.8rem;
-  color: #e0b1cb;
+  color: var(--theme-muted);
 }
 
 .horse-card .horse-info {
   font-size: 0.7rem;
-  color: whitesmoke;
+  color: var(--theme-primary);
   font-weight: bold;
   letter-spacing: 1.5px;
   padding-top: 0.5rem;
@@ -574,7 +758,7 @@ app-horse {
     h3.horse-name {
       letter-spacing: 1px;
       font-family: "IM Fell French Canon SC", serif;
-      color: #5e548e;
+      color: var(--theme-primary);
     }
 
     div.horse-parentage::before {
@@ -592,7 +776,7 @@ app-horse {
       }
     }
     div strong {
-      color: #5e548e;
+      color: var(--theme-primary);
       text-transform: uppercase;
       font-size: 0.9em;
     }
@@ -613,7 +797,7 @@ app-horse {
   }
 
   .horse-name {
-      color: #5e548e;
+      color: var(--theme-primary);
       font-weight: 900;
   }
 
@@ -630,7 +814,7 @@ app-horse {
     }
 
     .name {
-      color: #5e548e;
+      color: var(--theme-primary);
       font-weight: 900;
     }
   }
@@ -653,7 +837,7 @@ app-horse {
   }
 
   .name {
-    color: #5e548e;
+    color: var(--theme-primary);
     font-weight: 900;
   }
 }
@@ -670,7 +854,7 @@ app-horse {
   }
   .parentage {
     letter-spacing: 1px;
-    color: #5e548e;
+    color: var(--theme-primary);
     font-weight: 900;
   }
   .registration {
@@ -684,33 +868,21 @@ app-horse {
     Footer
 --------------------------------------------------- */
 
-app-footer .footer-nav li {
-  margin: 2rem;
-}
-
-app-footer .footer-nav a i {
-  color: #5e548e;
-}
-
-app-footer footer.page-footer {
-  background-color: #5e548e;
-  color: #e0b1cb;
-}
 /* ---------------------------------------------------
     Common Elements
 --------------------------------------------------- */
 .bg-light {
-  background-color: #74b0b1;
+  background-color: var(--theme-secondary);
 }
 .bg-mid {
-  background-color: #5e548e;
+  background-color: var(--theme-primary);
 }
 .bg-dark {
-  background-color: #5e548e;
+  background-color: var(--theme-primary);
 }
 
 button.btn.block {
-  color: whitesmoke;
+  color: var(--theme-on-primary);
   text-transform: uppercase;
   font-size: 1em;
   padding: 1em;
@@ -718,8 +890,8 @@ button.btn.block {
 }
 
 button.btn.block:hover {
-  color: whitesmoke;
-  background-color: #9f86c0;
+  color: var(--theme-on-primary);
+  background-color: var(--theme-secondary);
   transition: all 0.3s ease-in-out;
 }
 
@@ -734,7 +906,7 @@ button.btn.block:hover {
 
   .nav,
   .navbar {
-    background-color: #00575f !important;
+    background-color: var(--theme-primary) !important;
     color: #fff;
   }
 }
@@ -743,7 +915,7 @@ button.btn.block:hover {
 
 form {
   p {
-    color: #757575;
+    color: var(--theme-muted);
     font-size: 0.8rem;
   }
 }
@@ -762,7 +934,7 @@ form {
 .split-card {
   h4 {
     font-family: "IM Fell French Canon SC", serif;
-    color: #5e548e;
+    color: var(--theme-primary);
   }
 
   .subheading {
@@ -775,7 +947,7 @@ form {
 
   p.info {
     font-size: 1em;
-    color: #e0b1cb;
+    color: var(--theme-primary);
     text-transform: uppercase;
     padding: 1em 0;
   }
@@ -789,7 +961,7 @@ form {
     list-style: none;
     justify-content: center;
     flex-direction: row !important;
-    background: url(assets/layout/bg.jpg);
+    background: var(--theme-background);
     background-position: 100%;
     background-repeat: no-repeat;
     background-size: cover;
@@ -815,7 +987,7 @@ table {
   }
   th {
     font-weight: bold;
-    color: #5e548e;
+    color: var(--theme-primary);
   }
   .clickable {
     cursor: pointer;
@@ -837,14 +1009,14 @@ table {
   width: 100%;
   font-weight: 200;
   height: 300px;
-  border: 2px dashed #f16624;
+  border: 2px dashed var(--theme-secondary);
   border-radius: 5px;
   background: white;
   margin: 10px 0;
 
   &.hovering {
-    border: 2px solid #f16624;
-    color: #dadada !important;
+    border: 2px solid var(--theme-primary);
+    color: var(--theme-primary) !important;
   }
 
   .file-label {
@@ -887,4 +1059,258 @@ form {
   .form-control {
       font-size: 1em;
   }
+}
+/* Keep photo viewers within the viewport without affecting other modals. */
+.photo-lightbox {
+  .modal-dialog {
+    width: calc(100% - 2rem);
+    max-width: 1200px;
+    margin: 1rem auto;
+  }
+
+  .modal-dialog-centered { min-height: calc(100% - 2rem); }
+  .modal-content { padding: 0; border: none; background: transparent; box-shadow: none; }
+}
+
+.photo-lightbox-backdrop.show { opacity: 0.9; }
+
+
+/* Shared introductions match the horse profile section cards. */
+.page-intro {
+  margin-bottom: 2rem;
+  padding: 1.75rem;
+  background: var(--theme-surface);
+  border: 1px solid var(--theme-border);
+  border-top: 3px solid var(--theme-secondary);
+  border-radius: 6px;
+}
+.page-intro-heading {
+  display: flex;
+  align-items: center;
+  gap: 1rem;
+  margin-bottom: 1.25rem;
+}
+.page-intro-heading h1 {
+  margin: 0;
+  color: var(--theme-primary);
+  font-family: "IM Fell French Canon SC", serif;
+  font-size: clamp(1.8rem, 3vw, 2.4rem);
+  line-height: 1.2;
+  letter-spacing: 0.03em;
+}
+.page-intro-icon {
+  display: grid;
+  place-items: center;
+  flex: 0 0 44px;
+  width: 44px;
+  height: 44px;
+  justify-self: start;
+  background: var(--theme-highlight);
+  color: var(--theme-primary);
+  border-radius: 50%;
+  font-size: 1rem;
+}
+.page-intro-copy {
+  width: 100%;
+  color: var(--theme-text);
+  font-size: 0.95rem;
+  font-weight: 400;
+  line-height: 1.8;
+}
+.page-intro-copy p { margin: 0 0 1rem; text-align: justify; }
+.page-intro-copy p:last-child { margin-bottom: 0; }
+.page-intro-copy a { color: var(--theme-primary); text-decoration: underline; text-underline-offset: 3px; }
+.collection-heading {
+  color: var(--theme-primary);
+  font-size: 1.65rem;
+  letter-spacing: 0.04em;
+  margin-bottom: 1.25rem;
+}
+.results-heading { margin-bottom: 1.5rem; }
+@media (max-width: 575.98px) {
+  .page-intro { padding: 1.25rem; }
+  .page-intro-heading { gap: 0.75rem; }
+  .page-intro-copy { font-size: 0.9rem; }
+}
+
+.page-intro-meta { display: block; color: var(--theme-muted); margin-top: 0.5rem; }
+
+/* Consistent page navigation and horse category controls. */
+.collection-toolbar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+}
+.collection-toolbar h1,
+.collection-toolbar h2 {
+  margin: 0;
+  flex-shrink: 0;
+  max-width: 100%;
+  color: var(--theme-primary);
+  font-family: "IM Fell French Canon SC", serif;
+  font-size: var(--page-heading-size);
+  line-height: 1.15;
+  letter-spacing: 0.03em;
+}
+.collection-heading-group { min-width: 0; }
+.collection-subtitle {
+  margin: 0.65rem 0 0;
+  color: var(--theme-muted);
+  font-size: 0.9rem;
+  line-height: 1.7;
+}
+.collection-options { display: flex; flex-wrap: wrap; justify-content: flex-end; gap: 0.6rem; }
+.collection-option {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 44px;
+  padding: 0.65rem 1.1rem;
+  border: 1px solid var(--theme-border);
+  border-radius: 6px;
+  background: var(--theme-surface);
+  color: var(--theme-primary);
+  font-family: inherit;
+  font-size: 0.8rem;
+  font-weight: 400;
+  line-height: 1.4;
+  text-decoration: none;
+  transition: background-color 0.15s, border-color 0.15s;
+}
+.collection-option:hover { background: var(--theme-highlight); border-color: var(--theme-secondary); }
+.collection-option.selected {
+  background: var(--theme-primary);
+  color: var(--theme-on-primary);
+  border-color: var(--theme-primary);
+}
+.collection-option:focus-visible { outline: 2px solid var(--theme-primary); outline-offset: 3px; }
+@media (max-width: 991.98px) {
+  .collection-toolbar { flex-direction: column; align-items: flex-start; }
+  .collection-options { width: 100%; justify-content: flex-start; }
+}
+@media (max-width: 575.98px) {
+  .collection-option { padding: 0.65rem 0.75rem; }
+}
+
+/* ---------------------------------------------------
+    Data loading indicator (app-loading-indicator)
+--------------------------------------------------- */
+.tlf-loading-bar {
+  position: fixed;
+  top: 0;
+  left: 0;
+  right: 0;
+  height: 3px;
+  z-index: 2000;
+  overflow: hidden;
+  background: var(--theme-highlight);
+
+  &::before {
+    content: "";
+    position: absolute;
+    top: 0;
+    bottom: 0;
+    left: -40%;
+    width: 40%;
+    background: linear-gradient(90deg, var(--theme-secondary), var(--theme-primary));
+    animation: tlf-loading-sweep 1.2s ease-in-out infinite;
+  }
+}
+
+.tlf-loading {
+  position: fixed;
+  top: 50%;
+  left: 50%;
+  z-index: 2000;
+  transform: translate(-50%, -50%);
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+  padding: 0.85rem 1.5rem;
+  border: 1px solid var(--theme-border);
+  border-radius: 999px;
+  background: var(--theme-background);
+  box-shadow: 0 0.5rem 1.5rem var(--theme-shadow);
+  color: var(--theme-primary);
+  pointer-events: none;
+  animation: tlf-loading-fade 0.2s ease-out;
+}
+
+.tlf-loading__trot {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 2.75rem;
+  height: 2.75rem;
+  border-radius: 50%;
+  background: var(--theme-surface);
+  box-shadow: inset 0 0 0 1px var(--theme-border);
+  overflow: hidden;
+}
+
+.tlf-loading__horse {
+  position: relative;
+  width: 1.6rem;
+  height: 1.45rem;
+  overflow: visible;
+  transform-origin: 50% 100%;
+  animation: tlf-loading-trot 0.56s ease-in-out infinite;
+}
+
+.tlf-horse__body { fill: var(--theme-primary); }
+.tlf-horse__cover { fill: var(--theme-surface); }
+
+.tlf-horse__leg {
+  fill: none;
+  stroke: var(--theme-primary);
+  stroke-width: 50;
+  stroke-linecap: round;
+  transform-box: view-box;
+  animation: tlf-loading-leg 0.56s ease-in-out infinite;
+
+  &--far { stroke: var(--theme-secondary); }
+  &--hind { transform-origin: 155px 300px; }
+  &--front { transform-origin: 378px 290px; }
+  &--b { animation-delay: -0.28s; }
+}
+
+.tlf-loading__text {
+  font-family: "IM Fell French Canon SC", serif;
+  font-size: 1.15rem;
+  letter-spacing: 0.05em;
+
+  &::after {
+    content: "\2026";
+  }
+}
+
+@keyframes tlf-loading-sweep {
+  from { left: -40%; }
+  to { left: 100%; }
+}
+
+/* Two-beat trot: the body lifts once per diagonal leg pair */
+@keyframes tlf-loading-trot {
+  0%, 50%, 100% { transform: translateY(0) rotate(0deg); }
+  25% { transform: translateY(-3px) rotate(2deg); }
+  75% { transform: translateY(-3px) rotate(-2deg); }
+}
+
+/* Each diagonal leg pair swings forward and back; the other pair runs half a stride behind */
+@keyframes tlf-loading-leg {
+  0%, 100% { transform: rotate(20deg); }
+  50% { transform: rotate(-20deg); }
+}
+
+@keyframes tlf-loading-fade {
+  from { opacity: 0; }
+  to { opacity: 1; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .tlf-loading-bar::before { animation-duration: 3s; }
+  .tlf-loading__horse, .tlf-horse__leg { animation-duration: 1.6s; }
+  .tlf-horse__leg--b { animation-delay: -0.8s; }
 }

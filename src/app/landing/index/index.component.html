@@ -1,36 +1,50 @@
-<app-page-nav [activeLink]="activeLink" [title]="title" [routesToShow]="routesToShow"></app-page-nav>
-
-<div class="container pb-5">
-    <h3>Welcome to Turra Lodge Farm</h3>
-    <p>
-        Turra Lodge Farm is a family owned and operated American miniature horse breeding program located in the south
-        east of Ireland.
-        The Kelly Family have owned and bred miniature horses since 2005.
-        The farm is home to a small group of AMHA and AMHR registered miniature horses, some of which are also
-        registered with the ASPC or the BMHS.
-        Each Spring brings the arrival of new foals. Our hope is that these individuals will become successful halter
-        horses before contributing to our breeding program.
-        Since the farm's inception we have enjoyed presenting our horses in Ireland, the United Kingdom and Europe.
-    </p>
-
-    <app-featured></app-featured>
-
-    <div class="d-grid">
-        <button class="btn block bg-color-dark" type="button" [routerLink]="['/horses']">Explore
-            our horse collection</button>
+<div class="mh-home">
+  <section class="mh-hero" aria-labelledby="home-heading">
+    <div class="mh-herobg" [style.background-image]="'url(' + heroImage + ')'"></div>
+    <div class="mh-heroshade"></div>
+    <div class="mh-wrap">
+      <div class="mh-eyebrow">Co. Carlow · Ireland</div>
+      <h1 class="mh-h1" id="home-heading">Miniature horses,<br>bred in Ireland</h1>
+      <p class="mh-sub">Breeding and showing AMHA &amp; AMHR registered horses since 2005.</p>
+      <div class="mh-btns"><a class="mh-btn mh-ghost" [routerLink]="['/sales']">Horses for sale</a></div>
     </div>
-</div>
+  </section>
 
-<div class="container-fluid">
-
-    <div class="row d-flex align-items-stretch g-0">
-        <div class="flex-grow-1 flex-shrink-1 align-self-stretch header-molly col-3"></div>
-
-        <div class="flex-fill col-6">
-            <app-grid [imagesContent]="images"></app-grid>
-        </div>
-
-        <div class="flex-grow-1 flex-shrink-1 align-self-stretch header-uno col-3"></div>
+  <div class="mh-wrap mh-body">
+    <div class="mh-tiles">
+      <a class="mh-tile" href="/horses" (click)="openHorses($event)">
+        <div class="mh-ti" [style.background-image]="'url(' + tiles.horses + ')'"></div>
+        <div class="mh-tt"><h3>Our Horses</h3><p>Stallions, mares and this year's foals</p><span>View the herd →</span></div>
+      </a>
+      <a class="mh-tile" [routerLink]="['/sales']">
+        <div class="mh-ti" [style.background-image]="'url(' + tiles.sales + ')'"></div>
+        <div class="mh-tt"><h3>For Sale</h3><p><ng-container *ngIf="availableCount$ | async as count; else anyAvailable">{{ count }} {{ count === 1 ? 'horse' : 'horses' }} available</ng-container><ng-template #anyAvailable>Horses available</ng-template>, with a price guide</p><span>See what's available →</span></div>
+      </a>
+      <a class="mh-tile" [routerLink]="['/showing']">
+        <div class="mh-ti" [style.background-image]="'url(' + tiles.showing + ')'"></div>
+        <div class="mh-tt"><h3>Showing</h3><p>Results and champions across Europe</p><span>See show results →</span></div>
+      </a>
     </div>
 
+    <div class="mh-sechead"><h2>Featured Horses</h2><a href="/horses" (click)="openHorses($event)">All horses →</a></div>
+    <div class="mh-feat">
+      <a class="mh-card" *ngFor="let horse of featured" [routerLink]="['/horse', horse.route]">
+        <div class="mh-ci" [style.background-image]="'url(' + horse.image + ')'" role="img" [attr.aria-label]="horse.name"></div>
+        <div class="mh-ct"><div class="mh-badge">{{ horse.badge }}</div><h3>{{ horse.name }}</h3><p>{{ horse.details }}</p></div>
+      </a>
+    </div>
+
+    <section class="mh-about" aria-labelledby="about-farm-heading">
+      <div>
+        <h2 id="about-farm-heading">About the Farm</h2>
+        <p>Turra Lodge Farm is a family owned and operated American miniature horse breeding program in the south east of Ireland. The Kelly family have owned and bred miniature horses since 2005, with a small herd of AMHA and AMHR registered horses.</p>
+        <p>Each spring brings new foals, who we hope will become successful halter horses before joining our breeding program.</p>
+        <a [routerLink]="['/our-farm']">Read more about Our Farm →</a>
+      </div>
+      <figure class="mh-fig">
+        <div class="mh-aboutimg" [style.background-image]="'url(' + about.image + ')'" role="img" [attr.aria-label]="about.name"></div>
+        <figcaption><a [routerLink]="['/horse', about.route]">{{ about.name }}</a></figcaption>
+      </figure>
+    </section>
+  </div>
 </div>
