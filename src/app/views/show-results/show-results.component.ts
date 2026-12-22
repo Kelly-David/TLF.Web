@@ -1,4 +1,5 @@
 import { Component, OnInit } from '@angular/core';
+import { Title } from '@angular/platform-browser';
 import { Observable, combineLatest } from 'rxjs';
 import { map, switchMap, take, combineAll } from 'rxjs/operators';
 import { Strings } from 'src/app/shared/strings';
@@ -17,7 +18,7 @@ export class ShowResultsComponent implements OnInit {
   public horses$!: Observable<any[]>;
   public filter!: string;
 
-  constructor(private horseService: HorseService) {
+  constructor(private titleService: Title, private horseService: HorseService) {
 
     this.title = Strings.titleShowResults;
 		this.activeLink = Strings.routeShowResults;
@@ -30,6 +31,8 @@ export class ShowResultsComponent implements OnInit {
    }
 
   ngOnInit(): void {
+
+    this.titleService.setTitle(Strings.pageTitle(this.title));
 
     this.horses$ = this.horseService.horses();
  

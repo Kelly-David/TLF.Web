@@ -1,4 +1,5 @@
 import { Component, OnInit } from '@angular/core';
+import { Title } from '@angular/platform-browser';
 import { Strings } from 'src/app/shared/strings';
 import { Observable } from 'rxjs';
 import { HorseService } from '../../shared/services/horse.service';
@@ -18,6 +19,7 @@ export class ShowingComponent implements OnInit {
   public horses$!: Observable<any[]>;
 
   constructor(
+    private titleService: Title,
     private horseService: HorseService,
     private viewService: ViewService
     ) {
@@ -33,6 +35,8 @@ export class ShowingComponent implements OnInit {
    }
 
   ngOnInit(): void {
+
+    this.titleService.setTitle(Strings.pageTitle(this.title));
 
     this.horses$ = this.horseService.V1GetHorsesByFilterType('showing');
 

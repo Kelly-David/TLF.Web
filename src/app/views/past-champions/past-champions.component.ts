@@ -1,4 +1,5 @@
 import { Component, OnInit } from '@angular/core';
+import { Title } from '@angular/platform-browser';
 import { Strings } from 'src/app/shared/strings';
 
 @Component({
@@ -12,7 +13,7 @@ export class PastChampionsComponent implements OnInit {
 	public activeLink!: string;
 	public routesToShow!: Array<string>;
 
-  constructor() {
+  constructor(private titleService: Title) {
     
     this.title = Strings.titlePastChampions;
 		this.activeLink = Strings.routePastChampions;
@@ -25,6 +26,7 @@ export class PastChampionsComponent implements OnInit {
    }
 
   ngOnInit(): void {
+    this.titleService.setTitle(Strings.pageTitle(this.title));
   }
 
 }

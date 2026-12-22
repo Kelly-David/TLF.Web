@@ -31,6 +31,11 @@ export class Strings {
     static titleLinks                = "Links" as string;
     static titleLogout               = "Logout" as string;
 
+    /** Browser tab title, in the same form the prerendered pages use. */
+    static pageTitle(name: string): string {
+        return `${name} | Turra Lodge Farm`;
+    }
+
     static routeIndex                = "home" as string;
     static routeOurFarm              = "our-farm" as string;
     static routePygmyGoats           = "pygmy-goats" as string;

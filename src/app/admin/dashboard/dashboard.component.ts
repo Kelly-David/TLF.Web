@@ -1,4 +1,5 @@
 import { Component, OnInit } from '@angular/core';
+import { Title } from '@angular/platform-browser';
 import { AuthService } from '../../shared/services/auth.service';
 import { Strings } from '../../shared/strings';
 import { User } from '../../shared/models/web.models';
@@ -16,6 +17,7 @@ export class DashboardComponent implements OnInit {
   public user$!: Observable<User>;
 
   constructor(
+    private titleService: Title,
     private authService: AuthService
   ) {
     this.activeLink = Strings.routeLogout;
@@ -27,6 +29,8 @@ export class DashboardComponent implements OnInit {
    }
 
   ngOnInit(): void {
+
+    this.titleService.setTitle(Strings.pageTitle('Dashboard'));
 
     this.user$ = this.authService.user as Observable<User>;
   }

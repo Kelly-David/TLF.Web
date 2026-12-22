@@ -1,8 +1,10 @@
 import { Component, OnInit } from '@angular/core';
+import { Title } from '@angular/platform-browser';
 import { FormGroup, FormBuilder, Validators } from '@angular/forms';
 import { User } from '../../shared/models/web.models';
 import { Router } from '@angular/router';
 import { AuthService } from '../../shared/services/auth.service';
+import { Strings } from '../../shared/strings';
 import { take } from 'rxjs/operators';
 
 @Component({
@@ -21,6 +23,7 @@ export class LoginComponent implements OnInit {
   public formSubmitted = false as boolean;
 
   constructor(
+    private titleService: Title,
     private formBuilder: FormBuilder,
     private router: Router,
     private authService: AuthService
@@ -29,6 +32,7 @@ export class LoginComponent implements OnInit {
   ngOnInit(): void {
 
     this.title = 'Login';
+    this.titleService.setTitle(Strings.pageTitle(this.title));
 
     this.authService.user.pipe(take(1)).subscribe(user => {
       if (user) {

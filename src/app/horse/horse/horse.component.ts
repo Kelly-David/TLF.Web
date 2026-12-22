@@ -1,5 +1,5 @@
 import { Component, Input, OnChanges, OnInit, OnDestroy } from '@angular/core';
-import { DomSanitizer } from '@angular/platform-browser';
+import { Title } from '@angular/platform-browser';
 import { combineLatest, forkJoin, Observable, of, Subscription } from 'rxjs';
 import { catchError, distinctUntilChanged, map, switchMap, take } from 'rxjs/operators';
 import { HorseService } from 'src/app/shared/services/horse.service';
@@ -39,6 +39,7 @@ export class HorseComponent implements OnChanges, OnDestroy {
   private horseSub?: Subscription;
 
   constructor(
+    private titleService: Title,
     private horseService: HorseService,
   ) { }
 
@@ -100,6 +101,8 @@ export class HorseComponent implements OnChanges, OnDestroy {
         this.horseSub.unsubscribe();
       }
       this.horseSub = this.horse$.subscribe(horse => {
+        if (horse?.name) this.titleService.setTitle(Strings.pageTitle(horse.name));
+
         if (horse && Array.isArray(horse.accolades) && horse.accolades.length) {
           const groups: { [year: string]: any[] } = {};
           horse.accolades.forEach((a: any) => {
